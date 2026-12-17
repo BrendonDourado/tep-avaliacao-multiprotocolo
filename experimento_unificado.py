@@ -18,6 +18,13 @@ apontadas no artigo:
   * voto majoritário por execução;
   * piloto do efeito da unidade de divisão (execução x amostra).
 
+ATENÇÃO (versão revisada, branch revisao-pre-submissao, dez/2026):
+  A versão exata do script usada na execução principal (09–10/11/2026) NÃO foi arquivada.
+  Este arquivo é a versão posterior, modificada em 11/11/2026 para incluir a etapa de ablação,
+  com as correções documentais da revisão pré-submissão. Diferenças conhecidas em relação à
+  execução principal estão em CHANGELOG_CIENTIFICO.md. Este arquivo não deve ser apresentado
+  como a versão original.
+
 Uso (na pasta onde estão os 4 arquivos .RData):
     python experimento_unificado.py --etapa tudo
 Etapas isoladas: dados | busca | final | estatistica | piloto | figuras
@@ -113,10 +120,45 @@ def sintetico(particao):
     return a
 
 
+ESPERADO_COMPLETO = {"train": 5_250_000, "test": 10_080_000}   # linhas dos arquivos completos
+
+
+def metadados_cache():
+    return dict(rapido=bool(args.rapido), sintetico=bool(args.sintetico), n_treino=N_TR, n_validacao=N_VA,
+                n_execucoes_teste=N_TEST_RUNS, split_seed=SPLIT_SEED)
+
+
+def verificar_cache():
+    """recusa reaproveitar um cache gerado com outra configuração (por ex. --rapido ou --sintetico)"""
+    arq = os.path.join(CACHE, "metadados_cache.json")
+    if os.path.exists(arq):
+        antigo = json.load(open(arq, encoding="utf-8"))
+        if antigo != metadados_cache():
+            raise RuntimeError(f"cache incompatível: {antigo} != {metadados_cache()}; apague {CACHE} ou use outra --saida")
+        return
+    # cache legado (sem metadados): aceito apenas se o número de linhas for o dos arquivos completos
+    if not (args.rapido or args.sintetico):
+        for part, n in ESPERADO_COMPLETO.items():
+            m = len(np.load(os.path.join(CACHE, f"{part}.npz"))["f"])
+            if m != n:
+                raise RuntimeError(f"cache legado de {part} com {m} linhas (esperado {n}); apague {CACHE}")
+    log("aviso: cache sem metadados (gerado por versão anterior); número de linhas conferido")
+
+
+def hash_manifesto(man):
+    """SHA-256 do manifesto. Procedimento original: json.dumps(sort_keys=True) com as chaves de classe
+    INTEIRAS. Ao reler o JSON as chaves viram texto, por isso elas são convertidas para int aqui."""
+    base = {"semente": man["semente"],
+            "treino": {int(k): v for k, v in man["treino"].items()},
+            "validacao": {int(k): v for k, v in man["validacao"].items()}}
+    return hashlib.sha256(json.dumps(base, sort_keys=True).encode()).hexdigest()
+
+
 def preparar_dados():
     """converte os .RData em arrays compactos (float32) e salva o manifesto de divisão"""
     if os.path.exists(os.path.join(CACHE, "test.npz")):
-        log("cache de dados já existe; pulando leitura")
+        verificar_cache()
+        log("cache de dados já existe e é compatível; pulando leitura")
         return
     for part, (a, b) in {"train": ("ff_tr", "f_tr"), "test": ("ff_te", "f_te")}.items():
         if args.sintetico:
@@ -145,6 +187,7 @@ def preparar_dados():
         json.dump(aud, open(os.path.join(OUT, f"auditoria_{part}.json"), "w"), indent=1)
         np.savez(os.path.join(CACHE, f"{part}.npz"), f=f, r=r, s=s, X=X)
         del X
+    json.dump(metadados_cache(), open(os.path.join(CACHE, "metadados_cache.json"), "w", encoding="utf-8"), indent=1)
     # manifesto de divisão por execução (por classe, semente fixa)
     d = np.load(os.path.join(CACHE, "train.npz"))
     rng = np.random.default_rng(SPLIT_SEED)
@@ -155,8 +198,7 @@ def preparar_dados():
         man["treino"][c] = sorted(int(x) for x in runs[:N_TR])
         man["validacao"][c] = sorted(int(x) for x in runs[N_TR:N_TR + N_VA])
         assert not set(man["treino"][c]) & set(man["validacao"][c])
-    txt = json.dumps(man, sort_keys=True)
-    man["sha256"] = hashlib.sha256(txt.encode()).hexdigest()
+    man["sha256"] = hash_manifesto(man)        # idêntico ao procedimento da execução original
     json.dump(man, open(os.path.join(OUT, "manifesto_divisao.json"), "w"), indent=1)
     log("manifesto salvo; sha256 =", man["sha256"][:16])
 
@@ -173,6 +215,9 @@ def carregar(part):
 
 def mascaras_treino(d):
     man = json.load(open(os.path.join(OUT, "manifesto_divisao.json")))
+    gravado = man.pop("sha256", None)
+    if gravado is not None and hash_manifesto(man) != gravado:
+        raise RuntimeError("SHA-256 do manifesto não confere: o arquivo foi alterado")
     tr = np.zeros(len(d["f"]), bool); va = np.zeros(len(d["f"]), bool)
     for c in range(N_CLASSES):
         sel = d["f"] == c
@@ -188,7 +233,10 @@ def construir(nome, p, seed):
     if nome == "RL":
         return make_pipeline(StandardScaler(), LogisticRegression(C=p["C"], max_iter=1000, tol=1e-3))
     if nome == "SVM":
-        return make_pipeline(StandardScaler(), SGDClassifier(loss="hinge", alpha=p["alpha"], max_iter=200, tol=1e-4,
+        # max_iter=50: valor lido nos modelos SVM salvos da execução principal (convergiram em 30 épocas,
+        # pelo critério tol/n_iter_no_change). A versão de 11/11/2026 deste arquivo trazia 200, sem efeito
+        # no resultado, pois a parada ocorreu antes de ambos os limites.
+        return make_pipeline(StandardScaler(), SGDClassifier(loss="hinge", alpha=p["alpha"], max_iter=50, tol=1e-4,
                              average=True, class_weight="balanced", n_jobs=T, random_state=seed))
     if nome == "AD":
         return DecisionTreeClassifier(min_samples_leaf=p["min_samples_leaf"], random_state=seed)
@@ -219,7 +267,9 @@ NOMES = {"RL": "Regressão logística", "SVM": "SVM linear", "AD": "Árvore de d
 
 
 class PicoMemoria:
-    """mede o pico de memória residente do processo durante um bloco"""
+    """mede o MAIOR AUMENTO da memória residente (RSS) do processo durante um bloco, em MiB (2**20 bytes),
+    em relação ao RSS no início do bloco (que já inclui os dados carregados). Não é o pico absoluto.
+    Amostragem a cada 50 ms; no Windows o RSS do psutil corresponde ao working set."""
     def __enter__(self):
         self.p = psutil.Process(); self.base = self.p.memory_info().rss; self.pico = self.base
         self.ativo = True; self.t = threading.Thread(target=self._loop, daemon=True); self.t.start(); return self
@@ -288,7 +338,7 @@ def final():
                 t0 = time.perf_counter(); mdl.fit(Xtr, ytr); tt = time.perf_counter() - t0
             arq_m = os.path.join(OUT, "modelos", f"{m}_s{sd}.joblib")
             joblib.dump(mdl, arq_m, compress=0)
-            tam = os.path.getsize(arq_m) / 2**20
+            tam = os.path.getsize(arq_m) / 2**20   # MiB (o nome da coluna "tamanho_mb" foi mantido por compatibilidade)
             with PicoMemoria() as pi:
                 t0 = time.perf_counter(); yp = mdl.predict(te["X"]); ti = time.perf_counter() - t0
             np.save(arq_pred, yp.astype(np.int8))

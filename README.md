@@ -2,32 +2,64 @@
 
 Código, manifestos e resultados do artigo:
 
-> ROCHA, A. R. F.; BERNARDO, A. F. S.; SANTOS, B. E. D.; COELHO, C. J. *Desempenho preditivo e custo computacional de métodos clássicos de aprendizado de máquina no diagnóstico de falhas do Tennessee Eastman Process: uma avaliação multiprotocolo*. PUC Goiás, 2026.
+> ROCHA, A. R. F.; BERNARDO, A. F. S.; SANTOS, B. E. D.; COELHO, C. J. *Predictive performance and computational cost of classical machine learning for fault diagnosis in the Tennessee Eastman process: a multi-protocol evaluation*. Manuscrito submetido à *Computers & Chemical Engineering*, 2026.
 
 Repositório: https://github.com/BrendonDourado/tep-avaliacao-multiprotocolo
+
+> **Branch `revisao-pre-submissao`.** Contém as correções documentais da revisão pré-submissão (dez/2026). A versão anterior está preservada no `main` e na tag `v1.0-pre-revisao`. As mudanças e suas justificativas estão em `CHANGELOG_CIENTIFICO.md`.
 
 ## Conteúdo
 
 | Caminho | O que é |
 | --- | --- |
-| `experimento_unificado.py` | Script do protocolo unificado (PU): preparação, busca de hiperparâmetros, treino final, estatística, piloto, figuras e ablações |
-| `requirements.txt` | Dependências Python |
-| `resultados/manifesto_divisao.json` | Execuções de treino e validação por classe (semente 42) e hash SHA-256 |
+| `experimento_unificado.py` | Script do protocolo unificado (PU): preparação, busca de hiperparâmetros, treino final, estatística, piloto, figuras e ablações. **Ver "Versão do código" abaixo.** |
+| `requirements.txt` | Dependências; as versões registradas na execução estão fixadas |
+| `resultados/manifesto_divisao.json` | Execuções de treino e validação por classe (semente 42) e impressão digital SHA-256 |
 | `resultados/config_congelada.json` | Configurações congeladas pela validação antes do teste |
 | `resultados/busca_hiperparametros.csv` | Grade completa avaliada na validação |
 | `resultados/metricas_*.csv` | F1 macro, MCC e acurácias por modelo, semente e convenção de rótulo; métricas por classe |
-| `resultados/bootstrap_*.csv`, `friedman.json`, `wilcoxon_holm.csv` | Inferência estatística por execução |
-| `resultados/custos.csv` | Tempo de treino e inferência, tamanho do modelo e pico de memória |
-| `resultados/voto_majoritario.csv`, `piloto_*.csv` | Avaliação por execução e efeito da unidade de divisão |
-| `resultados/ablacao.csv` | Ablações (um fator por vez) |
+| `resultados/bootstrap_*.csv`, `friedman.json`, `wilcoxon_holm.csv` | Inferência estatística por execução (predições da semente 42) |
+| `resultados/custos.csv` | Tempos de treino e inferência, tamanho do modelo e aumento máximo de memória (ver "Unidades") |
+| `resultados/voto_majoritario.csv`, `piloto_*.csv` | Avaliação por execução (semente 42) e efeito da unidade de divisão |
+| `resultados/ablacao.csv` | Ablações de configurações (RF com profundidade 30; GB sem parada antecipada, 200 iterações) |
 | `resultados/ambiente.json` | Equipamento e versões das bibliotecas |
-| `resultados/log.txt` | Log de execução com carimbos de tempo: busca, congelamento das configurações (9/11/2026, 21h40) e, só depois, a predição do teste |
-| `artigo/` | PDF do artigo e figuras |
-| `material_suplementar/S1_trabalhos_tabela1.md` | Os treze trabalhos da Tabela 1: estratégia de busca, etapa, DOI e avaliação de cada critério |
+| `resultados/log.txt` | Log de execução (registra horas, sem datas; as datas vêm do registro de data dos arquivos) |
+| `auditoria_pre_submissao/` | Scripts B1–B4 da revisão pré-submissão, que só leem resultados existentes |
+| `figuras_manuscrito/` | Script e valores de entrada das Figuras 1–4 do manuscrito |
+| `material_suplementar/S1_trabalhos_tabela1.md` | Os treze trabalhos da Tabela 1 |
+| `artigo/` | PDF e figuras da versão anterior (SODEBRAS) |
 
 ## Dados
 
-Os dados não estão no repositório. Baixe os quatro arquivos `.RData` de Rieth et al. (2017) no Harvard Dataverse: https://doi.org/10.7910/DVN/6C3JR1
+Os dados não estão no repositório. Baixe os quatro arquivos `.RData` de Rieth et al. (2017) no Harvard Dataverse: https://doi.org/10.7910/DVN/6C3JR1. Os SHA-256 completos dos arquivos usados estão em `resultados/auditoria_pre_submissao/b2_integridade.json`, depois que o script B2 é executado.
+
+## Versão do código (leia antes de reproduzir)
+
+- **A versão exata do script usada na execução principal (9–10/11/2026) não foi arquivada.** O arquivo deste repositório foi modificado em 11/11/2026 para incluir a etapa `ablacao`, e depois recebeu as correções documentais desta revisão. Ele **não** deve ser tratado como a versão original.
+- Diferenças conhecidas em relação à execução principal:
+  - SVM: os modelos salvos têm `max_iter=50` e convergiram em 30 épocas. A versão de 11/11 trazia 200. Esta versão volta a 50, valor lido nos próprios modelos. A diferença não altera o resultado, porque a parada ocorreu antes de ambos os limites.
+  - Uma versão anterior do script (do início do projeto) difere também na forma de gravar `custos.csv` e de escrever a máscara da convenção pós-falha. Não se sabe qual das duas formas foi executada. As duas máscaras são logicamente equivalentes, e `custos.csv` contém as 18 linhas esperadas (6 modelos × 3 sementes), sem duplicatas.
+- Esta versão acrescenta, sem afetar resultados:
+  - a verificação do SHA-256 do manifesto;
+  - a verificação de compatibilidade do cache, que recusa um cache `--rapido` ou `--sintetico` numa execução completa.
+
+## Impressão digital do manifesto (SHA-256)
+
+`8fa78e209c2fc800e98a5c4a9faa8d2766c25795d99a8a57ed879e13dd03bb67`
+
+**Procedimento:**
+
+```python
+man = {"semente": 42, "treino": {c: [...]}, "validacao": {c: [...]}}   # c = classe como int (0..20)
+sha256(json.dumps(man, sort_keys=True).encode("utf-8"))
+```
+
+Ao reler `manifesto_divisao.json`, as chaves de classe viram texto ("0", "1", "10", …) e `sort_keys` muda a ordem. Converta-as para `int` antes de recalcular, como fazem `hash_manifesto()` e o script B2. O modo sintético de teste (`--sintetico --rapido`) produz outro manifesto, com hash `091129ecf5aab406…`; esse valor **não** corresponde ao experimento.
+
+## Unidades
+
+- Tamanhos de modelo e memória em `custos.csv` estão em **MiB** (2²⁰ bytes), embora as colunas se chamem `tamanho_mb` e `pico_mem_*_mb`.
+- `pico_mem_treino_mb` é o **maior aumento** do RSS do processo durante o ajuste, em relação ao RSS antes do ajuste (que já inclui ≈3,5 GiB de dados carregados), amostrado a cada 50 ms. Não é o pico absoluto.
 
 ## Como reproduzir
 
@@ -35,12 +67,27 @@ Os dados não estão no repositório. Baixe os quatro arquivos `.RData` de Rieth
 pip install -r requirements.txt
 python experimento_unificado.py --etapa tudo --dados <pasta com os .RData>
 python experimento_unificado.py --etapa ablacao --dados <pasta com os .RData>
+python figuras_manuscrito/gerar_figuras_manuscrito.py --resultados resultados
 ```
 
-Teste rápido (minutos): `python experimento_unificado.py --etapa tudo --rapido --saida teste_rapido`.
+Teste rápido (minutos): `python experimento_unificado.py --etapa tudo --rapido --sintetico --saida teste_rapido`. Use sempre outra `--saida`; a verificação de cache recusa misturar os modos.
 
-Ambiente usado: AMD Ryzen 7 5700X (8 núcleos), 32 GB, Windows 11, Python 3.14.5, scikit-learn 1.9.1, XGBoost 3.4.1, 8 threads para todos os modelos. O experimento completo levou cerca de 12 horas.
+**Ambiente usado:** AMD Ryzen 7 5700X (8 núcleos), 32 GB, Windows 11, Python 3.14.5, scikit-learn 1.9.1, XGBoost 3.4.1. O limite de threads foi de 8 para todos os modelos; a árvore de decisão do scikit-learn é sequencial. O experimento completo levou cerca de 12 horas.
+
+### Revisão pré-submissão (sem novo treinamento)
+
+Na pasta que contém `resultados/` e os `.RData`:
+
+```
+python auditoria_pre_submissao/b1_voto_majoritario.py --resultados resultados
+python auditoria_pre_submissao/b2_integridade.py --dados . --resultados resultados
+python auditoria_pre_submissao/b3_auditoria_dados.py --resultados resultados
+python auditoria_pre_submissao/b4_ic_media_sementes.py --resultados resultados
+```
+
+As saídas vão para `resultados/auditoria_pre_submissao/`; nenhum arquivo original é alterado.
 
 ## Protocolos P1, P2 e P3
 
-Os três protocolos independentes foram executados separadamente por cada autor; suas configurações estão descritas nas Tabelas 3 e 4 do artigo. O código e os resultados de P3 estão em https://github.com/ricardoarfr/MEI0028-modelagem-e-simulacao.
+- **P3:** código e resultados públicos em https://github.com/ricardoarfr/MEI0028-modelagem-e-simulacao.
+- **P1 e P2:** o código ainda não está publicado. A publicação depende da autorização dos respectivos autores. As configurações estão nas Tabelas 3 e 4 do artigo, e os valores usados nas figuras estão em `figuras_manuscrito/valores_protocolos_individuais.csv`, com a fonte de cada número.

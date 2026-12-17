@@ -1,8 +1,11 @@
-numpy
-pandas
+# Versões registradas em resultados/ambiente.json na execução principal (Python 3.14.5, Windows 11):
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.1
+xgboost==3.4.1
+# As versões abaixo NÃO foram registradas na execução principal; ficam sem fixação
+# para não declarar uma versão que não se pode comprovar.
 scipy
-scikit-learn
-xgboost
 pyreadr
 psutil
 joblib
