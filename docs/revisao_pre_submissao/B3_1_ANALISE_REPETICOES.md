@@ -57,6 +57,7 @@ Restrições respeitadas:
 | 6. Rótulo físico igual × conflitante | Grupos e linhas com um único rótulo físico ou com rótulos diferentes; principais combinações (ex.: "0\|15") | `b3_1_rotulos_conflitantes_*.csv` |
 | 7. Conversão para float32 | Com `--rdata`, relê os .RData em float64 e verifica se cada grupo float32 continua idêntico em float64 | `item7_float64` |
 | 9. Implicações | Execuções ligadas a execuções de outra condição. Sobreposição treino/validação. Métricas recalculadas a partir das **predições gravadas**, com e sem as linhas repetidas do teste (todas as linhas; sem as repetidas entre condições; sem as de rótulo conflitante). | `item9_*`; `b3_1_sensibilidade_metricas.csv` |
+| 9b. Bootstrap agrupado | IC de B1 (voto, RF − XGB) e de B4 (F1 macro e MCC da média das sementes, e diferenças entre modelos) com reamostragem por **simulationRun**: em cada reamostra são sorteados 500 valores de simulationRun com reposição, e as 21 execuções (uma por condição) de cada valor entram juntas. B = 1000, semente 2026. Os IC originais estratificados por classe aparecem lado a lado. | `b3_1_bootstrap_agrupado.json` |
 
 ## 3. Teste do script
 
@@ -74,11 +75,24 @@ O script recuperou exatamente o que foi construído:
 
 O cenário de teste não diz nada sobre os dados reais. Ele só mostra que o script mede o que deveria.
 
+### 3.1 Correções após a inspeção estática (revisão cruzada)
+
+| Ponto | Situação na versão anterior | Correção |
+|---|---|---|
+| Tamanho das predições | As predições gravadas cobrem **todas as 10.080.000 linhas** do teste (`predict` sobre o teste inteiro, no `experimento_unificado.py`). A versão anterior comparava esse tamanho com o das 8.400.000 linhas pós-falha e, ao não bater, só registrava um aviso e **ignorava o modelo**. Nos dados reais, o item 9 teria saído vazio. O teste sintético não pegou o erro porque gerei as predições já cortadas. | Aplica a máscara pós-falha (`sample > 160`) quando a predição tem o tamanho do teste inteiro. Qualquer outro tamanho **interrompe** a execução com erro. |
+| Conferência com as métricas originais | Não havia. | O F1 macro e o MCC de cada modelo e semente, com todas as linhas, têm de reproduzir `metricas_por_semente.csv` (pós-falha) com diferença ≤ 1e‑9; o voto tem de reproduzir `b1_voto_por_semente.csv`. Se não reproduzirem, a execução para. |
+| Bootstrap agrupado | Não havia. | Item 9b, calculado sempre, como análise de sensibilidade. |
+
+Novo teste sintético, com predições do tamanho do teste inteiro para 6 modelos × 3 sementes:
+- métricas conferidas contra o scikit-learn (diferença ≤ 1e‑9);
+- voto conferido contra a saída do B1 deste mesmo cenário (diferença 0);
+- bootstrap agrupado executado.
+
 ## 4. Como executar (no seu computador)
 
-**Atenção: este é o passo que exige você rodar o script.** Ele lê o cache inteiro do teste (≈2 GB) e precisa de cerca de 6 a 8 GB de RAM livre. Não treina nada. Leva poucos minutos.
+**Atenção: este é o passo que exige você rodar o script.** Ele lê o cache inteiro do teste (≈2 GB) e precisa de cerca de 6 a 8 GB de RAM livre. Não treina nada. Deve levar de 10 a 30 minutos; o bootstrap agrupado é a parte mais longa e mostra o progresso a cada 200 reamostras.
 
-Na pasta onde estão `auditoria_pre_submissao\` e `resultados\` (a mesma em que você rodou B1–B4):
+Na pasta onde estão `auditoria_pre_submissao\` e `resultados\` (a mesma em que você rodou B1–B4). Ele precisa das saídas de B1 e B4 que já estão em `resultados\auditoria_pre_submissao\` para a conferência e a comparação:
 
 ```
 python auditoria_pre_submissao\b3_1_repeticoes.py --resultados resultados --cache "CAMINHO_DO_CACHE"
@@ -107,13 +121,13 @@ Os critérios abaixo foram fixados antes da execução, para que a conclusão n�
 | Repetições entre condições só pré-falha, com mesmo r e s, e rótulo físico igual (normal) | Sementes compartilhadas entre condições no simulador. As linhas repetidas têm o mesmo rótulo e não há conflito de rótulo nem vetor comum a treino e teste. | Descrever a origem na nota da Tabela 2 e em 2.1. Na ameaça "Variação das execuções", dizer que execuções de mesmo `simulationRun` em condições diferentes não são independentes no trecho pré-falha. |
 | Também há repetições pós-falha com rótulos conflitantes (ex.: normal × falha que ainda não agiu) | Parte do erro irredutível sob rótulo físico. Pode contribuir para o bloco normal–3–9–15. | Idem, mais a fração de linhas conflitantes por falha e a sensibilidade das métricas (item 9). Citar como hipótese compatível, não como causa demonstrada do bloco. |
 | Grupos que cruzam treino e validação | A seleção de hiperparâmetros viu vetores idênticos a vetores de treino. O teste não é afetado (0 vetores em comum). | Acrescentar à ameaça "Validação interna" / seleção, com a fração das linhas de validação afetadas. |
-| Execuções de teste de classes diferentes ligadas entre si | O bootstrap estratificado por classe trata essas execuções como independentes. | Declarar a limitação nos IC. Se a ligação for só pré-falha, ela não atinge as métricas pós-falha, porque as amostras pré-falha são descartadas nessa convenção. |
+| Execuções de teste de classes diferentes ligadas entre si | O bootstrap estratificado por classe trata essas execuções como independentes. Descartar o trecho pré-falha não garante independência. | Comparar com o bootstrap agrupado (item 9b). Se as conclusões se mantêm (IC agrupados excluem o zero), declarar a dependência e reportar os IC agrupados. Se alguma diferença deixar de excluir o zero, rever a afirmação correspondente. |
 | Grupos float32 que se separam em float64 | A coincidência vem, em parte, da conversão de precisão. | Informar quantos grupos são artefato. |
 | Métricas praticamente inalteradas sem as linhas repetidas | As conclusões não dependem das repetições. | Uma frase com a variação máxima. |
 
-**Quanto ao bootstrap**, a reamostragem é por execução dentro de cada classe.
-- Se as execuções de mesmo `simulationRun` em classes diferentes forem ligadas só no trecho pré-falha, a convenção pós-falha (a principal do artigo) não usa esse trecho, e as métricas pós-falha não são afetadas por essa dependência.
-- Sob o rótulo físico e o rótulo da execução, que mantêm o trecho pré-falha, a dependência existe e deve ser declarada.
-- Os IC já são declarados como condicionais aos modelos treinados.
+**Quanto ao bootstrap**, a reamostragem original é por execução dentro de cada classe, e trata como independentes as execuções de mesmo `simulationRun` em condições diferentes.
+- Se essas execuções compartilham semente ou condições iniciais, a dependência entre elas **não fica necessariamente eliminada** quando se descarta o trecho pré-falha. A semente comum pode reger também as perturbações aleatórias depois do início da falha, e as trajetórias pós-falha podem continuar correlacionadas mesmo sem vetores idênticos.
+- O bootstrap agrupado por `simulationRun` (item 9b) mede quanto os IC mudam quando essa dependência é respeitada. Se os IC agrupados forem mais largos, o manuscrito passará a reportá-los (ou ambos), com a mudança declarada.
+- Os IC continuam condicionais aos modelos treinados.
 
 **Quanto à seleção de hiperparâmetros**, ela usou a validação do manifesto. Os vetores repetidos entre treino e validação só afetam essa etapa, não a avaliação final no teste externo.

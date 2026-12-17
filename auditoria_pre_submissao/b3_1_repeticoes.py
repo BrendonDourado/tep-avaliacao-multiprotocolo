@@ -15,8 +15,12 @@ Perguntas (numeração do pedido):
  6. repetições com rótulo físico igual × conflitante;
  7. coincidências criadas pela conversão para float32 (opção --rdata, refaz em float64);
  8. método de igualdade documentado; hash de cada grupo gravado;
- 9. implicações: execuções do teste ligadas entre si, sobreposição treino/validação e
-    sensibilidade das métricas (predições gravadas) à exclusão das linhas repetidas.
+ 9. implicações: execuções do teste ligadas entre si, sobreposição treino/validação,
+    sensibilidade das métricas (predições gravadas, máscara pós-falha aplicada e conferida contra
+    metricas_por_semente.csv) à exclusão das linhas repetidas, e bootstrap alternativo AGRUPADO por
+    simulationRun (as 21 condições reamostradas juntas) para os IC de B1 e B4.
+    O script para com erro se alguma predição tiver tamanho inesperado ou não reproduzir as
+    métricas originais; nenhum modelo é ignorado em silêncio.
 
 Igualdade de vetores: igualdade BIT A BIT dos 52 valores float32 da linha (visão np.void de
 208 bytes, agrupada por np.unique). Consequências: 0.0 e -0.0 contam como diferentes; não há NaN
@@ -30,6 +34,7 @@ Opcional (item 7, requer pyreadr e ~10 GB livres):
 import os
 import json
 import hashlib
+import itertools
 import argparse
 import numpy as np
 import pandas as pd
@@ -184,6 +189,7 @@ for part in ("train", "test"):
         linhas_rep_teste["conf"][df.linha[df.g.isin(conf.index)].to_numpy()] = True
         linhas_rep_teste["s"] = s
         linhas_rep_teste["f"] = f
+        linhas_rep_teste["r"] = r
 
     # ------------------------------------------------------------ item 3: sementes comuns
     n_r, n_s = int(r.max()), int(s.max())
@@ -215,6 +221,8 @@ for part in ("train", "test"):
             igual_falha1_pre=float(eq1[:, pre].mean()), igual_falha1_pos=float(eq1[:, ~pre].mean())))
     sem = pd.DataFrame(sem)
     sem.to_csv(P(f"sementes_{part}.csv"), index=False)
+    if part == "test":
+        sem_test = sem.copy()
     res["item3_sementes"] = dict(arquivo=os.path.basename(P(f"sementes_{part}.csv")),
                                  nota="igualdade bit a bit entre a execução r da falha k e a execução r da "
                                       "operação normal (e da falha 1), na mesma amostra s")
@@ -257,37 +265,130 @@ for part in ("train", "test"):
     del X, v, inv, d
 
 # ---------------------------------------------------------------- item 9: sensibilidade das métricas
+# As predições gravadas cobrem TODAS as 10.080.000 linhas do teste (predict sobre o teste inteiro);
+# a máscara pós-falha é aplicada aqui, como em estatistica() do experimento_unificado.py e no B4.
 T = linhas_rep_teste
+n_teste = len(T["s"])
 mk = T["s"] > ONSET["test"]
-y = T["f"][mk]
+y = T["f"][mk]                                   # pós-falha: rótulo físico = faultNumber
 excl = {"todas": np.ones(mk.sum(), bool), "sem_repetidas_entre_condicoes": ~T["cond"][mk],
         "sem_rotulo_conflitante": ~T["conf"][mk]}
-linhas_sens = []
+orig = pd.read_csv(os.path.join(args.resultados, "metricas_por_semente.csv"))
+orig = orig[orig.convencao == "pos_falha"].set_index(["modelo", "semente"])
+preds, linhas_sens, conferencia = {}, [], []
 for mdl in MODELOS:
     for sd in SEMENTES:
         arq = os.path.join(args.resultados, "predicoes", f"{mdl}_s{sd}.npy")
         if not os.path.exists(arq):
+            log(OUT, "aviso: predição ausente:", arq)
             continue
         p = np.load(arq).astype(np.int64)
-        if len(p) != len(y):
-            log(OUT, "aviso:", arq, "tamanho inesperado; ignorado")
-            continue
+        if len(p) == n_teste:
+            p = p[mk]
+        elif len(p) != len(y):
+            raise SystemExit(f"ERRO: {arq} tem {len(p)} linhas; esperado {n_teste} (teste inteiro) "
+                             f"ou {len(y)} (pós-falha). Execução interrompida para não ignorar o modelo.")
+        preds[(mdl, sd)] = p
         for nome, m in excl.items():
             cm = np.bincount(y[m] * N_CLASSES + p[m], minlength=N_CLASSES ** 2).reshape(N_CLASSES, N_CLASSES)
             f1, mcc = f1_mcc_de_cm(cm)
             linhas_sens.append(dict(modelo=mdl, semente=sd, subconjunto=nome, linhas=int(m.sum()), f1_macro=f1, mcc=mcc))
+            if nome == "todas":
+                o = orig.loc[(mdl, sd)] if (mdl, sd) in orig.index else None
+                dif = None if o is None else max(abs(f1 - o.f1_macro), abs(mcc - o.mcc))
+                conferencia.append(dict(modelo=mdl, semente=sd, dif_max_vs_metricas_por_semente=dif))
+                if dif is None or dif > 1e-9:
+                    raise SystemExit(f"ERRO: {mdl} s{sd} não reproduz metricas_por_semente.csv (dif = {dif}). "
+                                     "Execução interrompida.")
 sens = pd.DataFrame(linhas_sens)
 sens.to_csv(P("sensibilidade_metricas.csv"), index=False)
 REL["item9_sensibilidade"] = dict(
     arquivo=os.path.basename(P("sensibilidade_metricas.csv")),
-    linhas_pos_falha_teste=int(mk.sum()),
+    linhas_teste=int(n_teste), linhas_pos_falha_teste=int(mk.sum()),
     linhas_pos_falha_em_grupos_entre_condicoes=int(T["cond"][mk].sum()),
     linhas_pos_falha_com_rotulo_conflitante=int(T["conf"][mk].sum()),
-    nota="métricas recalculadas a partir das predições gravadas, sem novo treinamento; "
-         "a convenção pós-falha é a do artigo")
-if len(sens):
-    piv = sens.pivot_table(index=["modelo", "semente"], columns="subconjunto", values="f1_macro")
-    log(OUT, "item 9 (F1 macro):\n" + piv.round(4).to_string())
+    conferencia_com_metricas_originais=conferencia,
+    nota="métricas recalculadas a partir das predições gravadas (máscara pós-falha aplicada), sem novo treinamento")
+piv = sens.pivot_table(index=["modelo", "semente"], columns="subconjunto", values="f1_macro")
+log(OUT, "item 9 (F1 macro; 'todas' confere com metricas_por_semente.csv):\n" + piv.round(4).to_string())
+
+# ---------------------------------------------------------------- item 9b: bootstrap agrupado por simulationRun
+# Sensibilidade dos IC de B1 (voto) e B4 (média das sementes) à dependência entre execuções de mesmo
+# simulationRun em condições diferentes: cada reamostra sorteia 500 valores de simulationRun com reposição
+# e leva JUNTAS as 21 execuções (uma por condição) de cada valor sorteado. Mesmas B = 1000 e semente 2026.
+B, K2 = 1000, N_CLASSES * N_CLASSES
+f_pf, r_pf = T["f"][mk], T["r"][mk]
+run = f_pf * 10000 + r_pf
+u, inv_run = np.unique(run, return_inverse=True)
+cls_run, sim_run = u // 10000, u % 10000
+n_runs = len(u)
+sims = np.unique(sim_run)
+pos_sim = np.searchsorted(sims, sim_run)
+CM, CMv, pt, ptv = {}, {}, {}, {}
+for (mdl, sd), p in preds.items():
+    CM[(mdl, sd)] = np.bincount(inv_run * K2 + y * N_CLASSES + p, minlength=n_runs * K2).reshape(n_runs, K2).astype(np.float32)
+    votos = np.bincount(inv_run * N_CLASSES + p, minlength=n_runs * N_CLASSES).reshape(n_runs, N_CLASSES)
+    pv = votos.argmax(1)                                  # empate: menor índice entre as empatadas (como no B1)
+    CMv[(mdl, sd)] = np.zeros((n_runs, K2), np.float32)
+    CMv[(mdl, sd)][np.arange(n_runs), cls_run * N_CLASSES + pv] = 1
+    pt[(mdl, sd)] = f1_mcc_de_cm(CM[(mdl, sd)].sum(0).reshape(N_CLASSES, N_CLASSES))
+    ptv[(mdl, sd)] = f1_mcc_de_cm(CMv[(mdl, sd)].sum(0).reshape(N_CLASSES, N_CLASSES))
+ms = [m for m in MODELOS if all((m, sd) in CM for sd in SEMENTES)]
+arq_b1 = os.path.join(OUT, "b1_voto_por_semente.csv")
+conf_voto = None
+if os.path.exists(arq_b1):                       # o voto daqui tem de reproduzir o B1
+    b1 = pd.read_csv(arq_b1).set_index(["modelo", "semente"])
+    conf_voto = max(abs(ptv[k][0] - b1.loc[k, "f1_macro_execucao"]) for k in ptv if k in b1.index)
+    if conf_voto > 1e-9:
+        raise SystemExit(f"ERRO: voto não reproduz b1_voto_por_semente.csv (dif = {conf_voto}).")
+rng = np.random.default_rng(2026)
+bs = {m: np.zeros((B, 2)) for m in ms}
+bsv = {m: np.zeros((B, len(SEMENTES))) for m in ms}
+for b in range(B):
+    w_sim = np.bincount(rng.integers(0, len(sims), len(sims)), minlength=len(sims))
+    w = w_sim[pos_sim].astype(np.float32)
+    for m in ms:
+        bs[m][b] = np.mean([f1_mcc_de_cm((w @ CM[(m, sd)]).reshape(N_CLASSES, N_CLASSES)) for sd in SEMENTES], axis=0)
+        bsv[m][b] = [f1_mcc_de_cm((w @ CMv[(m, sd)]).reshape(N_CLASSES, N_CLASSES))[0] for sd in SEMENTES]
+    if (b + 1) % 200 == 0:
+        log(OUT, f"  bootstrap agrupado: {b + 1}/{B}")
+ic = lambda a: tuple(np.percentile(a, [2.5, 97.5], axis=0))
+b4o = pd.read_csv(os.path.join(OUT, "b4_ic_media_sementes.csv")).set_index("modelo") \
+    if os.path.exists(os.path.join(OUT, "b4_ic_media_sementes.csv")) else None
+lin = []
+for m in ms:
+    (lo, hi) = ic(bs[m])
+    d = dict(modelo=m, f1_media=np.mean([pt[(m, sd)][0] for sd in SEMENTES]),
+             f1_ic_agrupado=(lo[0], hi[0]), mcc_media=np.mean([pt[(m, sd)][1] for sd in SEMENTES]),
+             mcc_ic_agrupado=(lo[1], hi[1]))
+    if b4o is not None and m in b4o.index:
+        d["f1_ic_estratificado_B4"] = (b4o.loc[m, "f1_ic95_inf"], b4o.loc[m, "f1_ic95_sup"])
+        d["mcc_ic_estratificado_B4"] = (b4o.loc[m, "mcc_ic95_inf"], b4o.loc[m, "mcc_ic95_sup"])
+    lin.append(d)
+dif = []
+for a_, b_ in itertools.combinations(ms, 2):
+    dd = bs[a_] - bs[b_]; lo, hi = ic(dd)
+    dif.append(dict(a=a_, b=b_, dif_f1=np.mean([pt[(a_, sd)][0] - pt[(b_, sd)][0] for sd in SEMENTES]),
+                    f1_ic_agrupado=(lo[0], hi[0]), dif_mcc=np.mean([pt[(a_, sd)][1] - pt[(b_, sd)][1] for sd in SEMENTES]),
+                    mcc_ic_agrupado=(lo[1], hi[1]), exclui_zero_f1=bool(lo[0] > 0 or hi[0] < 0),
+                    exclui_zero_mcc=bool(lo[1] > 0 or hi[1] < 0)))
+voto = {}
+if "RF" in ms and "XGB" in ms:
+    dv = bsv["RF"] - bsv["XGB"]
+    voto = dict(
+        por_semente={sd: dict(dif=ptv[("RF", sd)][0] - ptv[("XGB", sd)][0], ic_agrupado=ic(dv[:, i]))
+                     for i, sd in enumerate(SEMENTES)},
+        media_sementes=dict(dif=np.mean([ptv[("RF", sd)][0] - ptv[("XGB", sd)][0] for sd in SEMENTES]),
+                            ic_agrupado=ic(dv.mean(1)), prop_reamostras_RF_maior=float((dv.mean(1) > 0).mean())))
+    voto["conferencia_f1_voto"] = {f"{m}_s{sd}": ptv[(m, sd)][0] for m in ("RF", "XGB") for sd in SEMENTES}
+salvar_json(dict(descricao="bootstrap agrupado por simulationRun (21 condições juntas), B = 1000, semente 2026; "
+                           "análise de sensibilidade, não substitui os IC originais",
+                 conferencia_voto_vs_B1=conf_voto, modelos=lin, diferencas=dif, voto_RF_menos_XGB=voto), P("bootstrap_agrupado.json"))
+REL["item9b_bootstrap_agrupado"] = dict(
+    arquivo=os.path.basename(P("bootstrap_agrupado.json")),
+    indicio_de_sementes_compartilhadas=bool(sem_test.igual_normal_pre.mean() > 0.5),
+    nota="calculado sempre, como sensibilidade; a interpretação depende do item 3")
+log(OUT, "bootstrap agrupado concluído")
 
 REL["metodo"] = dict(
     igualdade="bit a bit nos 52 valores float32 da linha (np.void de 208 bytes; np.unique)",

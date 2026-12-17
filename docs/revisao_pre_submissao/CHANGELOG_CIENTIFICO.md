@@ -166,3 +166,13 @@ Base: resultados reais de B1–B4 executados pelo autor em 17/12/2026 (log `resu
 | V30 | Documentação | Novo `B3_1_ANALISE_REPETICOES.md`: método, critérios de interpretação definidos antes da execução, comandos. **Resultados reais pendentes: o script precisa ser executado no computador do autor.** |
 
 O manuscrito passou a 32 páginas. A nota da Tabela 2 ("origin not investigated") será revista depois da execução do B3.1.
+
+## 13. Complemento EXP-003 (inspeção estática do B3.1)
+
+| # | Onde | Mudança |
+|---|---|---|
+| V31 | `b3_1_repeticoes.py`, item 9 | **Erro corrigido.** As predições gravadas têm 10.080.000 linhas (teste inteiro); a versão anterior as comparava com as 8.400.000 pós-falha e ignorava o modelo, deixando apenas um aviso. Agora aplica a máscara pós-falha e interrompe a execução diante de qualquer outro tamanho. |
+| V32 | `b3_1_repeticoes.py`, item 9 | Conferência obrigatória: as métricas com todas as linhas têm de reproduzir `metricas_por_semente.csv` (≤ 1e‑9), e o voto, `b1_voto_por_semente.csv`; caso contrário, a execução para. |
+| V33 | `b3_1_repeticoes.py`, item 9b | Bootstrap alternativo agrupado por simulationRun (21 condições juntas; B = 1000; semente 2026) para os IC de B1 e B4, com os IC originais lado a lado. Análise de sensibilidade; os IC originais não são alterados. |
+| V34 | `B3_1_ANALISE_REPETICOES.md` | Retirada a afirmação de que descartar o trecho pré-falha elimina a dependência entre trajetórias; critérios de decisão para o bootstrap agrupado. |
+| V35 | Manuscrito, 3.6 | "reproduced the P1 and P3 inversion" → "reproduced the inversion observed in P3 (gradient boosting below the tree) …; in P1, which also used 200 fixed iterations, gradient boosting had ranked second". No P1 o GB ficou em 2º lugar; a inversão GB < árvore só ocorreu no P3. |
