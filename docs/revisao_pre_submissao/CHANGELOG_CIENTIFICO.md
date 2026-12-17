@@ -152,3 +152,17 @@ Base: resultados reais de B1–B4 executados pelo autor em 17/12/2026 (log `resu
 
 - README: tabela com os SHA-256 de B2, parágrafo de equivalência entre versões, resumo de B1–B4.
 - `resultados/auditoria_pre_submissao/`: saídas reais de B1–B4 e log (arquivos novos; nenhum original alterado).
+
+## 12. Complemento EXP-003 (revisão cruzada de B1–B4)
+
+| # | Onde | Mudança |
+|---|---|---|
+| V24 | 3.2 | Separadas as duas análises do PU: testes de postos (Friedman, Wilcoxon–Holm, rank-biserial) com as predições da semente 42; bootstrap pareado com as médias das três sementes. Todas as 15 diferenças da média das sementes excluem o zero em F1 macro e em MCC. Menor vantagem do XGB (sobre o GB): 0,015 [0,014; 0,015] em F1 macro e em MCC. |
+| V25 | Tabela 6 | IC 95% do MCC do PU (B4) nas seis linhas; DP do MCC do GB (0,002), antes omitido; larguras das colunas ajustadas. |
+| V26 | 4.1 (H5a) e 5 | Diferença do voto RF − XGB com IC (0,021; IC 95% 0,018–0,023). Os valores conferem com os da revisão cruzada (RF 0,882628; XGB 0,861762; diferença 0,020867 [0,018219; 0,023483]; 1.000/1.000 reamostras a favor do RF). |
+| V27 | Highlight 1 | "Six classical classifiers compared on the TEP under four run-level protocols" → "XGBoost led sample-level rankings; Random Forest led run-level voting in all seeds" (82 caracteres). |
+| V28 | Carta | IC da diferença do voto. |
+| V29 | Código | Novo `auditoria_pre_submissao/b3_1_repeticoes.py` (só leitura; testado em cenário sintético com sementes compartilhadas). Nenhum arquivo original alterado. |
+| V30 | Documentação | Novo `B3_1_ANALISE_REPETICOES.md`: método, critérios de interpretação definidos antes da execução, comandos. **Resultados reais pendentes: o script precisa ser executado no computador do autor.** |
+
+O manuscrito passou a 32 páginas. A nota da Tabela 2 ("origin not investigated") será revista depois da execução do B3.1.

@@ -116,3 +116,12 @@ Os arquivos v1 e v2 e os resultados originais foram preservados.
 4. **Versão em português** do artigo: continua no v1. Pode ser atualizada se for útil para a banca ou o orientador.
 5. **Data da carta:** "December 2026". Ajuste no dia do envio, se quiser.
 6. **Khan et al. no S1:** conferir a etapa de busca (seção 4).
+
+## 8. Complemento: revisão cruzada de B1–B4 e B3.1
+
+- **Item 1 do complemento:** os valores do voto já estavam incorporados e conferem com os da revisão cruzada (0,882628; 0,861762; 0,020867 [0,018219; 0,023483]). Foram acrescentados:
+  - o IC do MCC na Tabela 6;
+  - a separação explícita entre os testes da semente 42 e o bootstrap das médias das três sementes (3.2);
+  - o IC da diferença em H5a, na conclusão e na carta;
+  - um highlight sobre o voto, que substitui o highlight descritivo.
+- **B3.1:** o script e o documento estão prontos. **A análise real depende de você executar o script** (comando na seção 4 de `B3_1_ANALISE_REPETICOES.md`). Enquanto isso, o manuscrito mantém a formulação conservadora da nota da Tabela 2 ("their origin was not investigated"). **A versão para submissão deve esperar o resultado do B3.1**, como você pediu.
