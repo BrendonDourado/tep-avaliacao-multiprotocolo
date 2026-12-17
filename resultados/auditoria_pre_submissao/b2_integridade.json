@@ -1,0 +1,33 @@
+{
+ "arquivos_rdata": {
+  "TEP_FaultFree_Training.RData": {
+   "sha256": "12d1055b852763fac09ef36bd7c9612a800c8bf7b6f75f344d12119206f9e940",
+   "bytes": 24678017
+  },
+  "TEP_Faulty_Training.RData": {
+   "sha256": "058df8bd90c5f575f44d2f6085bdd3bc3662e3e9cc25a50e34af42be3748952b",
+   "bytes": 494063194
+  },
+  "TEP_FaultFree_Testing.RData": {
+   "sha256": "4f45afafa469793eeb7203fb9ed10ed0b1724c73c9c95537f15a0889ade0ebd4",
+   "bytes": 47327663
+  },
+  "TEP_Faulty_Testing.RData": {
+   "sha256": "c2f1aabc77498efda4d5f9ad81ecc829e2fcd98752b84cf5b2a06558cabacc36",
+   "bytes": 836882037
+  }
+ },
+ "manifesto": {
+  "sha256_gravado": "8fa78e209c2fc800e98a5c4a9faa8d2766c25795d99a8a57ed879e13dd03bb67",
+  "sha256_recalculado": "8fa78e209c2fc800e98a5c4a9faa8d2766c25795d99a8a57ed879e13dd03bb67",
+  "confere": true,
+  "sha256_recalculo_ingenuo_chaves_texto": "b5417a9b17186f25f3b399eb65ed0819b3bf943f95a1fd690a53147bb2d60c5c",
+  "procedimento": "sha256(json.dumps(manifesto_com_chaves_int, sort_keys=True).encode('utf-8'))"
+ },
+ "consistencia_cache": {
+  "problemas": [],
+  "linhas_treino": 4200000,
+  "linhas_validacao": 1050000,
+  "linhas_total_cache": 5250000
+ }
+}

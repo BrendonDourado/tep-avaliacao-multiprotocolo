@@ -101,3 +101,54 @@ Reescrito com:
 - B2 confere o hash;
 - B3 detecta vetores repetidos entre partições, que existem no cenário sintético porque o gerador usa a mesma semente nas duas partições;
 - as figuras geradas pelo novo script coincidem com as do manuscrito (diferença < 0,1% dos pixels, vinda de valores do PU agora não arredondados).
+
+---
+
+# EXP-003: validação final e manuscrito v3 (17/12/2026)
+
+Base: resultados reais de B1–B4 executados pelo autor em 17/12/2026 (log `resultados/auditoria_pre_submissao/log_auditoria.txt`) e revisão cruzada do v2 feita com o ChatGPT. Sem novo treinamento. Nenhum resultado original foi alterado. O v2 foi preservado.
+
+## 8. Manuscrito (`Manuscript_CACE_TEP_v3.docx` / `.pdf`; 31 páginas; resumo com 249 palavras)
+
+| # | Seção | Mudança | Origem |
+|---|---|---|---|
+| V1 | Resumo | Restringe a afirmação sobre a literatura aos 13 estudos examinados (4 declaram divisão por execução; 3 a convenção pré-falha). | Item 5 |
+| V2 | Resumo | Informa que o gradient boosting do PU foi ajustado com 90% das amostras. | Item 5 |
+| V3 | Resumo | Ablações: profundidade do RF reproduz a inversão nas três sementes; a troca do early stopping por 200 iterações rebaixa o GB e o deixa abaixo da árvore em uma de três sementes. | Itens 3, 9 |
+| V4 | Resumo | Voto: RF supera o XGB nas três sementes (diferença 0,021; IC 95% 0,018–0,023), em vez de "semente 42". | B1 |
+| V5 | Tabela 2, nota | Resultado de B3: nenhuma chave duplicada; vetores idênticos (310.801 linhas no treino, 1.807.705 no teste) dentro da execução e entre condições, nunca entre execuções da mesma condição; nenhum vetor comum a treino e teste; origem não investigada. | B3, item 8 |
+| V6 | 2.2 | "não depende dessas escolhas" → "é robusto às configurações examinadas, o que não mostra independência de toda escolha de protocolo". | Item 4 |
+| V7 | Introdução | "mostra quais resultados se repetem apesar dessas escolhas" → "quais são robustos a essas escolhas"; contribuição (iii) reescrita. | Item 4 |
+| V8 | 2.3 | Distribuição 450.000/240.000 confirmada nos dados gravados (marcador B3 removido). | B3 |
+| V9 | 2.4 | Marcador B4 substituído pela descrição do bootstrap pareado das diferenças. | B4 |
+| V10 | Tabela 6 | IC 95% do F1 macro do PU (média das sementes) nas seis linhas. | B4 |
+| V11 | 3.2 | Menor vantagem do XGB sobre o GB: 0,015 [0,014; 0,015] na média das sementes (antes 0,014, semente 42); faixa entre XGB, GB e RF: 0,007 a 0,022 (antes 0,008). | B4 |
+| V12 | 3.5 | Desempate corrigido: vence a classe de menor índice **entre as empatadas** (normal só quando está entre elas). Número de empates (8–20 por semente nos ensembles; 28–37 na árvore), sensibilidade (≤ 0,002), médias de três sementes e IC da diferença RF − XGB. | Item 1, B1 |
+| V13 | 3.6 | A ablação do GB reproduziu a inversão com a árvore só na semente 42 (0,752 < 0,765); média 0,774 acima da árvore. Conclusão da seção reescrita. | Item 3 |
+| V14 | 4.1 (H5) | Mesma qualificação; o RF supera o XGB por execução "nas três sementes". | Itens 3, 9 |
+| V15 | 4.2 | Lyu et al.: "excluem as três falhas por semelhança com a operação normal" → "deixam as três falhas fora do benchmark" (o motivo não foi verificado). | Item 10 |
+| V16 | Introdução e 4.3 | Lyu et al.: retirado o valor "até 23 pontos" e a atribuição causal (mudança de distribuição + janelas sobrepostas), que não puderam ser conferidos no texto acessível; mantida a fragilidade em base independente, que consta do resumo do trabalho. | Item 10 |
+| V17 | 4.5 | "Protocolos não fatoriais": a ablação do RF mudou um fator; a do GB mudou três ao mesmo tempo e não os isolou. | Item 2 |
+| V18 | 4.5 | "Versão do código": a equivalência não pode ser verificada por completo; as diferenças identificadas estão documentadas; os resultados foram conferidos contra os artefatos gravados. | Item 6 |
+| V19 | 5 | Conclusões alinhadas com V3, V4 e V13. Trabalho futuro (i): "acrescentam cerca de dez pontos na literatura" (sem fonte) → resultado de Koçak et al. (2026) com janelas temporais (F1 macro por execução 0,95). | Itens 9, 10 |
+| V20 | Disponibilidade de dados | B2: cópias conferidas contra os SHA-256 do repositório. P1/P2: "o código não está publicado" (sem "disponível sob solicitação"). Versão do script: "não preservada". | Itens 6, 8, 12 |
+| V21 | Declaração de IA | Acrescentado o ChatGPT (OpenAI), usado na revisão crítica simulada do manuscrito e dos relatórios de auditoria. | Item 7 |
+| V22 | Financiamento | Conferido: a frase segue a Portaria CAPES nº 206/2018 ("This study was financed in part by … – Finance Code 001"). Sem mudança. | Item 7 |
+| V23 | Referências | Alviz-Meza, Khan e Lyu com todos os autores (Crossref); Alviz-Meza com fascículo 8 (11); Avanashilingam com volume 5 (1). Demais 24 com DOI conferidos sem divergência. | Item 10 |
+
+## 9. Highlights (`Highlights_v3.docx`)
+
+- Highlight 5: "Configuration changes reproduce the ranking inversions among tree ensembles" → "Limiting Random Forest depth reproduced its ranking inversion with the tree" (75 caracteres).
+
+## 10. Carta ao editor (`Cover_letter_v3.docx`)
+
+- Afirmação sobre a literatura restrita aos treze estudos examinados.
+- 90% das amostras para o gradient boosting.
+- Achados: RF supera o XGB por execução nas três sementes; ablação do GB qualificada (uma de três sementes).
+- Código de P1/P2 declarado como não publicado.
+- Data "[date]" → "December 2026" (ajustar no dia do envio, se desejado).
+
+## 11. README e resultados
+
+- README: tabela com os SHA-256 de B2, parágrafo de equivalência entre versões, resumo de B1–B4.
+- `resultados/auditoria_pre_submissao/`: saídas reais de B1–B4 e log (arquivos novos; nenhum original alterado).

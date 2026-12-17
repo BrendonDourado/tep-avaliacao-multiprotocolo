@@ -31,7 +31,14 @@ Repositório: https://github.com/BrendonDourado/tep-avaliacao-multiprotocolo
 
 ## Dados
 
-Os dados não estão no repositório. Baixe os quatro arquivos `.RData` de Rieth et al. (2017) no Harvard Dataverse: https://doi.org/10.7910/DVN/6C3JR1. Os SHA-256 completos dos arquivos usados estão em `resultados/auditoria_pre_submissao/b2_integridade.json`, depois que o script B2 é executado.
+Os dados não estão no repositório. Baixe os quatro arquivos `.RData` de Rieth et al. (2017) no Harvard Dataverse: https://doi.org/10.7910/DVN/6C3JR1. SHA-256 das cópias usadas (conferidas pelo script B2 em 17/12/2026; `resultados/auditoria_pre_submissao/b2_integridade.json`):
+
+| Arquivo | SHA-256 | Bytes |
+| --- | --- | --- |
+| TEP_FaultFree_Training.RData | `12d1055b852763fac09ef36bd7c9612a800c8bf7b6f75f344d12119206f9e940` | 24.678.017 |
+| TEP_Faulty_Training.RData | `058df8bd90c5f575f44d2f6085bdd3bc3662e3e9cc25a50e34af42be3748952b` | 494.063.194 |
+| TEP_FaultFree_Testing.RData | `4f45afafa469793eeb7203fb9ed10ed0b1724c73c9c95537f15a0889ade0ebd4` | 47.327.663 |
+| TEP_Faulty_Testing.RData | `c2f1aabc77498efda4d5f9ad81ecc829e2fcd98752b84cf5b2a06558cabacc36` | 836.882.037 |
 
 ## Versão do código (leia antes de reproduzir)
 
@@ -39,7 +46,8 @@ Os dados não estão no repositório. Baixe os quatro arquivos `.RData` de Rieth
 - Diferenças conhecidas em relação à execução principal:
   - SVM: os modelos salvos têm `max_iter=50` e convergiram em 30 épocas. A versão de 11/11 trazia 200. Esta versão volta a 50, valor lido nos próprios modelos. A diferença não altera o resultado, porque a parada ocorreu antes de ambos os limites.
   - Uma versão anterior do script (do início do projeto) difere também na forma de gravar `custos.csv` e de escrever a máscara da convenção pós-falha. Não se sabe qual das duas formas foi executada. As duas máscaras são logicamente equivalentes, e `custos.csv` contém as 18 linhas esperadas (6 modelos × 3 sementes), sem duplicatas.
-- Esta versão acrescenta, sem afetar resultados:
+- **Equivalência:** como a versão executada não foi preservada, a equivalência entre ela e a versão publicada não pode ser verificada por completo. Os resultados do artigo foram conferidos contra os artefatos gravados da execução (modelos, predições, configurações congeladas, métricas e log), e não regenerados com este script.
+- Esta versão acrescenta verificações que não entram no cálculo das métricas:
   - a verificação do SHA-256 do manifesto;
   - a verificação de compatibilidade do cache, que recusa um cache `--rapido` ou `--sintetico` numa execução completa.
 
@@ -91,3 +99,12 @@ As saídas vão para `resultados/auditoria_pre_submissao/`; nenhum arquivo origi
 
 - **P3:** código e resultados públicos em https://github.com/ricardoarfr/MEI0028-modelagem-e-simulacao.
 - **P1 e P2:** o código ainda não está publicado. A publicação depende da autorização dos respectivos autores. As configurações estão nas Tabelas 3 e 4 do artigo, e os valores usados nas figuras estão em `figuras_manuscrito/valores_protocolos_individuais.csv`, com a fonte de cada número.
+
+## Resultados das verificações pré-submissão (B1–B4)
+
+Os arquivos de saída dos scripts B1–B4 estão em `resultados/auditoria_pre_submissao/`. Eles foram gerados a partir dos modelos, predições e cache da execução principal, sem novo treinamento, e não substituem nenhum arquivo original.
+
+- **B1 (voto majoritário, três sementes):** RF 0,883 ± 0,001; XGB 0,862 ± 0,001; GB 0,860 ± 0,001; AD 0,850 ± 0,001 (F1 macro por execução). RF − XGB na média das sementes: 0,021 [IC 95%: 0,018; 0,023]. Em empate, vence a classe de menor índice entre as empatadas. Contar os empates como erro muda o F1 em no máximo 0,002.
+- **B2 (integridade):** SHA-256 dos quatro arquivos (tabela acima); impressão digital do manifesto conferida; cache consistente (4.200.000 linhas de treino e 1.050.000 de validação).
+- **B3 (dados):** nenhuma chave duplicada; vetores idênticos com chaves diferentes dentro da mesma execução e entre condições diferentes, nunca entre execuções da mesma condição; nenhum vetor comum a treino e teste; origem das coincidências não investigada. Distribuição de classes conforme o esperado.
+- **B4 (IC da média das sementes):** ver Tabela 6 do artigo e `b4_ic_media_sementes.csv`.

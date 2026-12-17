@@ -1,0 +1,18 @@
+{
+ "descricao": "Voto majoritário por execução (convenção pós-falha: amostras 161–960 de cada execução de teste)",
+ "regra_desempate": "np.bincount(...).argmax(): em empate vence a menor classe (0 = normal), igual ao experimento original",
+ "analise_sensibilidade": "f1_macro_execucao_empate_como_erro: execuções empatadas contadas como erro",
+ "bootstrap": {
+  "B": 1000,
+  "semente": 2026,
+  "unidade": "execução",
+  "estratificado_por": "classe",
+  "pareado": true,
+  "ic": "percentil 2,5–97,5"
+ },
+ "conferencia_semente_42": {
+  "max_dif_vs_voto_majoritario_csv": 0.0,
+  "confere": true
+ },
+ "observacao": "IC condicionado aos modelos treinados; não incorpora a variabilidade de novos conjuntos de treinamento."
+}

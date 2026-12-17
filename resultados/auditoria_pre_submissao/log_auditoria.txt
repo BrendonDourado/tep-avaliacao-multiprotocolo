@@ -1,0 +1,48 @@
+2026-12-17 17:29:04 B2 início
+2026-12-17 17:29:04   TEP_FaultFree_Training.RData: 12d1055b852763fac09ef36bd7c9612a800c8bf7b6f75f344d12119206f9e940
+2026-12-17 17:29:04   TEP_Faulty_Training.RData: 058df8bd90c5f575f44d2f6085bdd3bc3662e3e9cc25a50e34af42be3748952b
+2026-12-17 17:29:05   TEP_FaultFree_Testing.RData: 4f45afafa469793eeb7203fb9ed10ed0b1724c73c9c95537f15a0889ade0ebd4
+2026-12-17 17:29:05   TEP_Faulty_Testing.RData: c2f1aabc77498efda4d5f9ad81ecc829e2fcd98752b84cf5b2a06558cabacc36
+2026-12-17 17:29:05   manifesto: gravado 8fa78e209c2fc800…, recalculado 8fa78e209c2fc800…, confere = True
+2026-12-17 17:29:06   consistência: 0 problema(s); treino 4,200,000 + validação 1,050,000 linhas
+2026-12-17 17:29:06 B2 concluído
+2026-12-17 17:29:22 B1 início
+2026-12-17 17:29:23   RL s42: F1 por execução = 0.5462; empates = 7
+2026-12-17 17:29:23   RL s123: F1 por execução = 0.5462; empates = 7
+2026-12-17 17:29:23   RL s2024: F1 por execução = 0.5462; empates = 7
+2026-12-17 17:29:23   SVM s42: F1 por execução = 0.5031; empates = 4
+2026-12-17 17:29:23   SVM s123: F1 por execução = 0.5039; empates = 1
+2026-12-17 17:29:23   SVM s2024: F1 por execução = 0.5029; empates = 3
+2026-12-17 17:29:23   AD s42: F1 por execução = 0.8489; empates = 28
+2026-12-17 17:29:24   AD s123: F1 por execução = 0.8504; empates = 37
+2026-12-17 17:29:24   AD s2024: F1 por execução = 0.8494; empates = 36
+2026-12-17 17:29:24   RF s42: F1 por execução = 0.8820; empates = 18
+2026-12-17 17:29:24   RF s123: F1 por execução = 0.8826; empates = 14
+2026-12-17 17:29:24   RF s2024: F1 por execução = 0.8833; empates = 20
+2026-12-17 17:29:24   GB s42: F1 por execução = 0.8606; empates = 9
+2026-12-17 17:29:24   GB s123: F1 por execução = 0.8602; empates = 11
+2026-12-17 17:29:24   GB s2024: F1 por execução = 0.8595; empates = 10
+2026-12-17 17:29:24   XGB s42: F1 por execução = 0.8617; empates = 8
+2026-12-17 17:29:24   XGB s123: F1 por execução = 0.8612; empates = 11
+2026-12-17 17:29:25   XGB s2024: F1 por execução = 0.8624; empates = 12
+2026-12-17 17:29:25   conferência com voto_majoritario.csv (semente 42): {'max_dif_vs_voto_majoritario_csv': 0.0, 'confere': True}
+2026-12-17 17:29:25 B1 concluído
+2026-12-17 17:29:28 B4 início
+2026-12-17 17:29:31   modelos com as 3 sementes: ['RL', 'SVM', 'AD', 'RF', 'GB', 'XGB']
+2026-12-17 17:29:33   reamostra 100/1000
+2026-12-17 17:29:34   reamostra 200/1000
+2026-12-17 17:29:36   reamostra 300/1000
+2026-12-17 17:29:37   reamostra 400/1000
+2026-12-17 17:29:39   reamostra 500/1000
+2026-12-17 17:29:40   reamostra 600/1000
+2026-12-17 17:29:42   reamostra 700/1000
+2026-12-17 17:29:44   reamostra 800/1000
+2026-12-17 17:29:46   reamostra 900/1000
+2026-12-17 17:29:47   reamostra 1000/1000
+2026-12-17 17:29:47   conferência com metricas_por_semente.csv: {'max_dif_f1': 0.0, 'max_dif_mcc': 0.0}
+2026-12-17 17:29:47 B4 concluído
+2026-12-17 17:29:55 B3 início
+2026-12-17 17:30:05   train: 5,250,000 linhas; chaves duplicadas = 0; grupos de vetores repetidos = 37078
+2026-12-17 17:30:31   test: 10,080,000 linhas; chaves duplicadas = 0; grupos de vetores repetidos = 123613
+2026-12-17 17:30:54   vetores idênticos entre treino e teste: 0
+2026-12-17 17:30:54 B3 concluído

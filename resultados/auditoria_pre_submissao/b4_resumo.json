@@ -1,0 +1,8 @@
+{
+ "metodo": "bootstrap percentil, B=1000, semente 2026, execuções reamostradas dentro de cada classe; mesmas reamostras para todos os modelos e sementes; métrica calculada por semente e depois promediada entre as sementes em cada reamostra",
+ "interpretacao": "IC condicionado aos modelos treinados; não incorpora integralmente a incerteza de novos conjuntos de treinamento. Média e desvio-padrão entre sementes reportados separadamente.",
+ "conferencia": {
+  "max_dif_f1": 0.0,
+  "max_dif_mcc": 0.0
+ }
+}
