@@ -15,6 +15,16 @@ ONSET = {"train": 20, "test": 160}          # falha introduzida após estas amos
 MODELOS = ["RL", "SVM", "AD", "RF", "GB", "XGB"]
 SEMENTES = [42, 123, 2024]
 SEMENTE_BOOTSTRAP = 2026                      # a mesma do experimento original
+_CACHE = {"dir": None}
+
+
+def configurar(args):
+    """--cache permite usar um cache guardado fora da pasta de resultados (por ex. fora do OneDrive)"""
+    _CACHE["dir"] = getattr(args, "cache", None)
+
+
+def dir_cache(resultados):
+    return _CACHE["dir"] or os.path.join(resultados, "cache")
 
 
 def pasta_saida(resultados):
@@ -33,7 +43,7 @@ def log(out, *a):
 def carregar_ids(resultados, particao):
     """lê apenas os identificadores (f, r, s) do cache; np.load em .npz é preguiçoso,
     então a matriz X (≈2 GB no teste) não é carregada"""
-    d = np.load(os.path.join(resultados, "cache", f"{particao}.npz"))
+    d = np.load(os.path.join(dir_cache(resultados), f"{particao}.npz"))
     return d["f"].astype(np.int64), d["r"].astype(np.int64), d["s"].astype(np.int64)
 
 

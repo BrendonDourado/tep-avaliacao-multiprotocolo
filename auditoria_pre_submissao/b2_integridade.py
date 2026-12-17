@@ -20,7 +20,7 @@ import json
 import hashlib
 import argparse
 import numpy as np
-from comum import N_CLASSES, pasta_saida, log, carregar_ids, salvar_json
+from comum import configurar, dir_cache, N_CLASSES, pasta_saida, log, carregar_ids, salvar_json
 
 ARQUIVOS = ["TEP_FaultFree_Training.RData", "TEP_Faulty_Training.RData",
             "TEP_FaultFree_Testing.RData", "TEP_Faulty_Testing.RData"]
@@ -28,7 +28,9 @@ ARQUIVOS = ["TEP_FaultFree_Training.RData", "TEP_Faulty_Training.RData",
 ap = argparse.ArgumentParser()
 ap.add_argument("--dados", default=".")
 ap.add_argument("--resultados", default="resultados")
+ap.add_argument("--cache", default=None, help="pasta do cache (padrão: <resultados>/cache)")
 args = ap.parse_args()
+configurar(args)
 OUT = pasta_saida(args.resultados)
 log(OUT, "B2 início")
 

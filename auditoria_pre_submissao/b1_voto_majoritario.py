@@ -16,13 +16,15 @@ import itertools
 import numpy as np
 import pandas as pd
 from sklearn.metrics import f1_score, accuracy_score
-from comum import (N_CLASSES, MODELOS, SEMENTES, pasta_saida, log, teste_pos_falha,
+from comum import (configurar, dir_cache, N_CLASSES, MODELOS, SEMENTES, pasta_saida, log, teste_pos_falha,
                    carregar_predicao, f1_mcc_de_cm, reamostras, salvar_json)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--resultados", default="resultados")
 ap.add_argument("--bootstrap", type=int, default=1000)
+ap.add_argument("--cache", default=None, help="pasta do cache (padrão: <resultados>/cache)")
 args = ap.parse_args()
+configurar(args)
 OUT = pasta_saida(args.resultados)
 log(OUT, "B1 início")
 

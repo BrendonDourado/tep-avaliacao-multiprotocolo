@@ -25,13 +25,15 @@ import json
 import argparse
 import numpy as np
 import pandas as pd
-from comum import N_CLASSES, ONSET, pasta_saida, log, salvar_json
+from comum import configurar, dir_cache, N_CLASSES, ONSET, pasta_saida, log, salvar_json
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--resultados", default="resultados")
 ap.add_argument("--dados", default=".")
 ap.add_argument("--verificar-rdata", action="store_true")
+ap.add_argument("--cache", default=None, help="pasta do cache (padrão: <resultados>/cache)")
 args = ap.parse_args()
+configurar(args)
 OUT = pasta_saida(args.resultados)
 log(OUT, "B3 início")
 
@@ -67,7 +69,7 @@ def duplicatas_vetores(X, f, r, s):
 
 relatorio, distintos = {}, {}
 for part in ("train", "test"):
-    d = np.load(os.path.join(args.resultados, "cache", f"{part}.npz"))
+    d = np.load(os.path.join(dir_cache(args.resultados), f"{part}.npz"))
     f, r, s = d["f"].astype(np.int64), d["r"].astype(np.int64), d["s"].astype(np.int64)
     chave = (f * 1000 + r) * 1000 + s
     n_chaves = len(np.unique(chave))
