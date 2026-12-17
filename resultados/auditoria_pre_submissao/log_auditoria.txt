@@ -46,3 +46,41 @@
 2026-12-17 17:30:31   test: 10,080,000 linhas; chaves duplicadas = 0; grupos de vetores repetidos = 123613
 2026-12-17 17:30:54   vetores idênticos entre treino e teste: 0
 2026-12-17 17:30:54 B3 concluído
+2026-12-17 17:56:19 B3.1 início
+2026-12-17 17:56:19 item 5: {'simulationRun_distintos': 500, 'mesma_particao_em_todas_as_classes': 2, 'particao_varia_entre_classes': 498, 'nota': 'o manifesto embaralha as execuções de cada classe separadamente (mesmo gerador, em sequência); um mesmo simulationRun pode ir para treino numa classe e para validação noutra'}
+2026-12-17 17:56:20 train linhas: 5250000
+2026-12-17 17:56:24 train linhas em grupos repetidos: 310801 grupos: 37078
+2026-12-17 17:56:28 train item 3 (fração igual à normal, pré/pós): [{'falha': 1, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 2, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 3, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 4, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 5, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 6, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 7, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 8, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0095}, {'falha': 9, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0114}, {'falha': 10, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0234}, {'falha': 11, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.005}, {'falha': 12, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0051}, {'falha': 13, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0336}, {'falha': 14, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 15, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 16, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0132}, {'falha': 17, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0563}, {'falha': 18, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0859}, {'falha': 19, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 20, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0542}]
+2026-12-17 17:56:28 train concluído
+2026-12-17 17:56:30 test linhas: 10080000
+2026-12-17 17:56:38 test linhas em grupos repetidos: 1807705 grupos: 123613
+2026-12-17 17:56:47 test item 3 (fração igual à normal, pré/pós): [{'falha': 1, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 2, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 3, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 4, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 5, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 6, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 7, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 8, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0059}, {'falha': 9, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0071}, {'falha': 10, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0142}, {'falha': 11, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0029}, {'falha': 12, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.003}, {'falha': 13, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0177}, {'falha': 14, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 15, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 16, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.007}, {'falha': 17, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0297}, {'falha': 18, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0405}, {'falha': 19, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0}, {'falha': 20, 'igual_normal_pre': 1.0, 'igual_normal_pos': 0.0289}]
+2026-12-17 17:56:47 test concluído
+2026-12-17 17:56:52 item 9 (F1 macro; 'todas' confere com metricas_por_semente.csv):
+subconjunto     sem_repetidas_entre_condicoes  sem_rotulo_conflitante   todas
+modelo semente                                                               
+AD     42                              0.7693                  0.7693  0.7651
+       123                             0.7692                  0.7692  0.7650
+       2024                            0.7692                  0.7692  0.7650
+GB     42                              0.8141                  0.8141  0.8098
+       123                             0.8112                  0.8112  0.8069
+       2024                            0.8145                  0.8145  0.8102
+RF     42                              0.8064                  0.8064  0.8019
+       123                             0.8065                  0.8065  0.8021
+       2024                            0.8066                  0.8066  0.8022
+RL     42                              0.4537                  0.4537  0.4517
+       123                             0.4537                  0.4537  0.4517
+       2024                            0.4537                  0.4537  0.4517
+SVM    42                              0.4670                  0.4670  0.4649
+       123                             0.4668                  0.4668  0.4648
+       2024                            0.4671                  0.4671  0.4651
+XGB    42                              0.8282                  0.8282  0.8237
+       123                             0.8283                  0.8283  0.8238
+       2024                            0.8281                  0.8281  0.8237
+2026-12-17 17:57:02   bootstrap agrupado: 200/1000
+2026-12-17 17:57:09   bootstrap agrupado: 400/1000
+2026-12-17 17:57:15   bootstrap agrupado: 600/1000
+2026-12-17 17:57:22   bootstrap agrupado: 800/1000
+2026-12-17 17:57:28   bootstrap agrupado: 1000/1000
+2026-12-17 17:57:28 bootstrap agrupado concluído
+2026-12-17 17:57:28 B3.1 fim; resumo em resultados\auditoria_pre_submissao\b3_1_resumo.json

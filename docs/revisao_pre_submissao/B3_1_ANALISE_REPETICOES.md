@@ -1,6 +1,6 @@
 # B3.1: Análise da origem dos vetores repetidos
 
-**Situação:** script pronto e testado em dados sintéticos. **A execução sobre os dados reais ainda não foi feita.** Ela depende do cache, que só existe no computador do autor. As seções 5 e 6 serão preenchidas com os resultados reais quando o script for executado. Até lá, nada aqui é afirmado sobre os dados reais além do que o B3 já mediu.
+**Situação:** executado pelo autor sobre os dados reais em 17/12/2026, das 17:56 às 17:57 (`log_auditoria.txt`). As conferências passaram: as métricas com todas as linhas reproduzem `metricas_por_semente.csv` (diferença máxima de 5,6e‑17), e o voto reproduz `b1_voto_por_semente.csv` (diferença 0). Os SHA-256 das tabelas de grupos conferem com o resumo. O item 7 (float64) não foi executado.
 
 Script: `auditoria_pre_submissao/b3_1_repeticoes.py`
 Saídas: `resultados/auditoria_pre_submissao/b3_1_*`
@@ -110,9 +110,79 @@ Depois, envie a pasta `resultados\auditoria_pre_submissao\` (os arquivos `b3_1_*
 
 ## 5. Resultados reais
 
-*A preencher com `b3_1_resumo.json`.*
+### 5.1 Conclusão principal
+
+**As repetições entre condições vêm do desenho da base:** execuções de condições diferentes com o mesmo `simulationRun` partilham o estado do gerador de números aleatórios. Isso é coerente com a documentação da base, segundo a qual cada valor de `simulationRun` corresponde a um estado do gerador, e as simulações cobrem todas as combinações de `faultNumber` e `simulationRun` (descrição dos dados reproduzida pela MathWorks: https://www.mathworks.com/help/predmaint/ug/industrial-process-anomaly-detection-using-statistical-process-control.html). Os dados confirmam isso diretamente:
+
+- **Antes do início da falha:** a execução r de **todas** as 20 falhas é idêntica, bit a bit, à execução r da operação normal em **100%** das amostras, nas **500** execuções, no treino e no teste (item 3).
+- **Depois do início:** as falhas 1–7, 14, 15 e 19 divergem da normal já na primeira amostra. As falhas 8–13, 16–18 e 20 continuam idênticas à normal por algumas amostras, até a falha se manifestar nas variáveis medidas:
+
+| Falha | Mediana de amostras pós-início até divergir (treino / teste) | Fração das amostras pós-falha iguais à normal (teste) |
+|---|---|---|
+| 8 | 5 / 5 | 0,59% |
+| 9 | 6 / 6 | 0,71% |
+| 10 | 11 / 11 | 1,42% |
+| 11 | 3 / 3 | 0,29% |
+| 12 | 3 / 3 | 0,30% |
+| 13 | 16 / 14 | 1,77% |
+| 16 | 7 / 6 | 0,70% |
+| 17 | 29 / 22 | 2,97% |
+| 18 | 41 / 30 | 4,05% |
+| 20 | 27 / 21 | 2,89% |
+
+### 5.2 Itens do pedido
+
+| Item | Treino final | Teste |
+|---|---|---|
+| 1. Fase dos grupos | pré: 10.000 grupos / 210.000 linhas; pós: 27.078 / 100.801; misto: 0 | pré: 80.000 / 1.680.000; pós: 43.613 / 127.705; misto: 0 |
+| 2. Grupos entre condições com o mesmo simulationRun **e** sample | 34.810 de 34.810 (100%) | 102.264 de 102.264 (100%) |
+| 6. Rótulo físico igual | 12.268 grupos / 214.536 linhas (pré-falha entre condições e repetições dentro da mesma execução) | 101.349 / 1.722.698 |
+| 6. Rótulo físico conflitante | 24.810 grupos / 96.265 linhas, todos pós-falha (falha k × normal e entre falhas com início lento) | 22.264 / 85.007, todos pós-falha |
+| Repetições dentro da mesma execução | 2.268 grupos, todos pós-falha, rótulo igual | 21.349, idem |
+
+- **Combinações conflitantes mais frequentes** (teste): 0|18 (10.002 linhas), 0|17|18|20, 0|8|9|10|11|12|13|16|17|18|20, 0|17|18, 0|17, 0|20. Ver `b3_1_rotulos_conflitantes_*.csv`.
+- **Item 4 (treino × validação):** 22.737 grupos têm linhas nos dois subconjuntos. Eles envolvem 60.681 linhas de validação (**5,8%** da validação): 9.960 grupos pré-falha, com rótulo igual (normal), e 12.777 pós-falha, com rótulo conflitante.
+- **Item 5 (manifesto):** 498 dos 500 valores de `simulationRun` caem em treino para algumas classes e em validação para outras. O manifesto embaralha cada classe separadamente, e é isso que produz a sobreposição do item 4.
+- **Item 7 (float32):** não verificado em float64. A igualdade ocorre nos 52 valores, em todas as amostras pré-falha das 500 execuções, e é coerente com a semente comum. Por isso um artefato de precisão é improvável como explicação, mas não foi testado (seria preciso rodar com `--rdata`).
+- **Item 8:** igualdade bit a bit em float32. SHA-256 das tabelas de grupos: treino `46eae87a…bb467`; teste `38b1a3ce…c2826`.
+
+### 5.3 Implicações (item 9)
+
+**Teste externo.** Não há vazamento entre treino e teste: as sementes são outras, e há 0 vetores em comum.
+
+**Rótulos conflitantes no teste pós-falha.** São 85.007 de 8.400.000 linhas (1,0%). Excluí-las aumenta o F1 macro em 0,0020 a 0,0045 e o MCC em 0,0027 a 0,0078, em todos os modelos e sementes, e a ordem não muda:
+
+| Modelo | F1 macro (todas as linhas) | F1 macro (sem as conflitantes) |
+|---|---|---|
+| XGB | 0,824 | 0,828 |
+| GB | 0,809 | 0,813 |
+| RF | 0,802 | 0,806 |
+| AD | 0,765 | 0,769 |
+| SVM | 0,465 | 0,467 |
+| RL | 0,452 | 0,454 |
+
+São amostras fisicamente indistinguíveis da operação normal, ou seja, erro irredutível sob o rótulo físico.
+
+**Bloco normal–3–9–15.** As repetições **não** o explicam: as falhas 3 e 15 divergem da normal na primeira amostra pós-início, e só 0,7% das amostras pós-falha da falha 9 coincidem com amostras normais.
+
+**Bootstrap agrupado por simulationRun (item 9b).** Os IC praticamente não mudam:
+
+| | IC estratificado por classe (original) | IC agrupado por simulationRun |
+|---|---|---|
+| XGB, F1 macro | [0,8231; 0,8244] | [0,8230; 0,8244] |
+| GB, F1 macro | [0,8082; 0,8097] | [0,8082; 0,8097] |
+| RF, F1 macro | [0,8013; 0,8027] | [0,8013; 0,8029] |
+| GB − XGB, F1 macro | [−0,0151; −0,0145] | [−0,0151; −0,0144] |
+| RF − GB, F1 macro | [−0,0074; −0,0065] | [−0,0073; −0,0064] |
+| Voto RF − XGB (média das sementes) | [0,0182; 0,0235] | [0,0184; 0,0231] |
+
+A maior diferença nos limites é de 0,0002 nos IC de modelos e diferenças (B4) e de 0,0004 no voto. As 15 diferenças continuam excluindo o zero em F1 macro e em MCC. No voto, o RF continua à frente em 1.000 de 1.000 reamostras.
+
+**Seleção de hiperparâmetros.** 5,8% das linhas de validação são idênticas a linhas de treino (item 4), o que pode ter tornado a validação ligeiramente otimista. O efeito sobre a escolha das configurações não pode ser medido sem novo treinamento e não foi medido.
 
 ## 6. Implicações para o artigo (critérios definidos antes de ver os resultados)
+
+**Desfecho (aplicado no manuscrito v3).** Valeram as linhas 1, 2, 3, 4 e 6 da tabela abaixo. A linha 5 (float64) não foi verificada. Nenhuma conclusão do artigo mudou. A nota da Tabela 2, a seção 2.1, a ameaça "Shared simulator seeds" (4.5), a seção 4.2 e as conclusões foram atualizadas.
 
 Os critérios abaixo foram fixados antes da execução, para que a conclusão não seja escolhida depois de ver os números.
 

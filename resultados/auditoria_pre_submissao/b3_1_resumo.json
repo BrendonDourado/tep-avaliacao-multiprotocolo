@@ -1,0 +1,391 @@
+{
+ "item5_manifesto": {
+  "simulationRun_distintos": 500,
+  "mesma_particao_em_todas_as_classes": 2,
+  "particao_varia_entre_classes": 498,
+  "nota": "o manifesto embaralha as execuções de cada classe separadamente (mesmo gerador, em sequência); um mesmo simulationRun pode ir para treino numa classe e para validação noutra"
+ },
+ "train": {
+  "linhas": 5250000,
+  "grupos_repetidos": 37078,
+  "linhas_em_grupos_repetidos": 310801,
+  "item1_fase": {
+   "pre": {
+    "grupos": 10000,
+    "linhas": 210000
+   },
+   "pos": {
+    "grupos": 27078,
+    "linhas": 100801
+   },
+   "misto": {
+    "grupos": 0,
+    "linhas": 0
+   }
+  },
+  "item2_condicoes_diferentes": {
+   "grupos": 34810,
+   "mesmo_simulationRun_e_sample": 34810,
+   "mesmo_simulationRun_sample_diferente": 0,
+   "simulationRun_diferentes": 0,
+   "por_fase": {
+    "pre": 10000,
+    "pos": 24810,
+    "misto": 0
+   }
+  },
+  "item6_rotulo_fisico": {
+   "grupos_iguais": 12268,
+   "linhas_iguais": 214536,
+   "grupos_conflitantes": 24810,
+   "linhas_conflitantes": 96265,
+   "conflitantes_por_fase": {
+    "pre": 0,
+    "pos": 24810,
+    "misto": 0
+   },
+   "principais_combinacoes": [
+    {
+     "rotulos_fisicos": "0|18",
+     "grupos": 6271,
+     "linhas": 12542
+    },
+    {
+     "rotulos_fisicos": "0|17|18|20",
+     "grupos": 1885,
+     "linhas": 7540
+    },
+    {
+     "rotulos_fisicos": "0|17|18",
+     "grupos": 2145,
+     "linhas": 6435
+    },
+    {
+     "rotulos_fisicos": "0|18|20",
+     "grupos": 1744,
+     "linhas": 5232
+    },
+    {
+     "rotulos_fisicos": "0|13|17|18|20",
+     "grupos": 957,
+     "linhas": 4785
+    },
+    {
+     "rotulos_fisicos": "0|8|9|10|11|12|13|16|17|18|20",
+     "grupos": 420,
+     "linhas": 4620
+    },
+    {
+     "rotulos_fisicos": "0|10|13|17|18|20",
+     "grupos": 625,
+     "linhas": 3750
+    },
+    {
+     "rotulos_fisicos": "0|10|17|18|20",
+     "grupos": 500,
+     "linhas": 2500
+    },
+    {
+     "rotulos_fisicos": "0|17",
+     "grupos": 1192,
+     "linhas": 2384
+    },
+    {
+     "rotulos_fisicos": "0|20",
+     "grupos": 1118,
+     "linhas": 2236
+    }
+   ]
+  },
+  "item8": {
+   "arquivo_grupos": "b3_1_grupos_train.csv.gz",
+   "sha256_arquivo_grupos": "46eae87a4b767b03d88216623f3d9911c4e9a0ebc764f9873cb63e06818bb467"
+  },
+  "item4_treino_validacao": {
+   "grupos_com_treino_e_validacao": 22737,
+   "linhas_validacao_nesses_grupos": 60681,
+   "fracao_das_linhas_de_validacao": 0.05779142857142857,
+   "por_fase": {
+    "pre": 9960,
+    "pos": 12777,
+    "misto": 0
+   },
+   "rotulo_igual": 9960,
+   "rotulo_conflitante": 12777,
+   "linhas_validacao_pos_falha": 18681
+  },
+  "item9_execucoes": {
+   "execucoes_com_vetor_igual_a_outra_execucao": 10500,
+   "execucoes_com_vetor_igual_a_execucao_de_outra_condicao": 10500,
+   "por_classe": {
+    "0": 500,
+    "1": 500,
+    "2": 500,
+    "3": 500,
+    "4": 500,
+    "5": 500,
+    "6": 500,
+    "7": 500,
+    "8": 500,
+    "9": 500,
+    "10": 500,
+    "11": 500,
+    "12": 500,
+    "13": 500,
+    "14": 500,
+    "15": 500,
+    "16": 500,
+    "17": 500,
+    "18": 500,
+    "19": 500,
+    "20": 500
+   }
+  },
+  "item3_sementes": {
+   "arquivo": "b3_1_sementes_train.csv",
+   "nota": "igualdade bit a bit entre a execução r da falha k e a execução r da operação normal (e da falha 1), na mesma amostra s"
+  },
+  "item7_float64": "não verificado (rodar com --rdata)"
+ },
+ "test": {
+  "linhas": 10080000,
+  "grupos_repetidos": 123613,
+  "linhas_em_grupos_repetidos": 1807705,
+  "item1_fase": {
+   "pre": {
+    "grupos": 80000,
+    "linhas": 1680000
+   },
+   "pos": {
+    "grupos": 43613,
+    "linhas": 127705
+   },
+   "misto": {
+    "grupos": 0,
+    "linhas": 0
+   }
+  },
+  "item2_condicoes_diferentes": {
+   "grupos": 102264,
+   "mesmo_simulationRun_e_sample": 102264,
+   "mesmo_simulationRun_sample_diferente": 0,
+   "simulationRun_diferentes": 0,
+   "por_fase": {
+    "pre": 80000,
+    "pos": 22264,
+    "misto": 0
+   }
+  },
+  "item6_rotulo_fisico": {
+   "grupos_iguais": 101349,
+   "linhas_iguais": 1722698,
+   "grupos_conflitantes": 22264,
+   "linhas_conflitantes": 85007,
+   "conflitantes_por_fase": {
+    "pre": 0,
+    "pos": 22264,
+    "misto": 0
+   },
+   "principais_combinacoes": [
+    {
+     "rotulos_fisicos": "0|18",
+     "grupos": 5001,
+     "linhas": 10002
+    },
+    {
+     "rotulos_fisicos": "0|17|18|20",
+     "grupos": 1285,
+     "linhas": 5140
+    },
+    {
+     "rotulos_fisicos": "0|8|9|10|11|12|13|16|17|18|20",
+     "grupos": 389,
+     "linhas": 4279
+    },
+    {
+     "rotulos_fisicos": "0|17|18",
+     "grupos": 1328,
+     "linhas": 3984
+    },
+    {
+     "rotulos_fisicos": "0|17",
+     "grupos": 1820,
+     "linhas": 3640
+    },
+    {
+     "rotulos_fisicos": "0|20",
+     "grupos": 1600,
+     "linhas": 3200
+    },
+    {
+     "rotulos_fisicos": "0|18|20",
+     "grupos": 1048,
+     "linhas": 3144
+    },
+    {
+     "rotulos_fisicos": "0|13|17|18|20",
+     "grupos": 624,
+     "linhas": 3120
+    },
+    {
+     "rotulos_fisicos": "0|10|17|18|20",
+     "grupos": 453,
+     "linhas": 2265
+    },
+    {
+     "rotulos_fisicos": "0|17|20",
+     "grupos": 742,
+     "linhas": 2226
+    }
+   ]
+  },
+  "item8": {
+   "arquivo_grupos": "b3_1_grupos_test.csv.gz",
+   "sha256_arquivo_grupos": "38b1a3ce809e4bee5f756cb4f7549df92c69b7c1b05cdbc22fe39fc03e0c2826"
+  },
+  "item9_execucoes": {
+   "execucoes_com_vetor_igual_a_outra_execucao": 10500,
+   "execucoes_com_vetor_igual_a_execucao_de_outra_condicao": 10500,
+   "por_classe": {
+    "0": 500,
+    "1": 500,
+    "2": 500,
+    "3": 500,
+    "4": 500,
+    "5": 500,
+    "6": 500,
+    "7": 500,
+    "8": 500,
+    "9": 500,
+    "10": 500,
+    "11": 500,
+    "12": 500,
+    "13": 500,
+    "14": 500,
+    "15": 500,
+    "16": 500,
+    "17": 500,
+    "18": 500,
+    "19": 500,
+    "20": 500
+   }
+  },
+  "item3_sementes": {
+   "arquivo": "b3_1_sementes_test.csv",
+   "nota": "igualdade bit a bit entre a execução r da falha k e a execução r da operação normal (e da falha 1), na mesma amostra s"
+  },
+  "item7_float64": "não verificado (rodar com --rdata)"
+ },
+ "item9_sensibilidade": {
+  "arquivo": "b3_1_sensibilidade_metricas.csv",
+  "linhas_teste": 10080000,
+  "linhas_pos_falha_teste": 8400000,
+  "linhas_pos_falha_em_grupos_entre_condicoes": 85007,
+  "linhas_pos_falha_com_rotulo_conflitante": 85007,
+  "conferencia_com_metricas_originais": [
+   {
+    "modelo": "RL",
+    "semente": 42,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "RL",
+    "semente": 123,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "RL",
+    "semente": 2024,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "SVM",
+    "semente": 42,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "SVM",
+    "semente": 123,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "SVM",
+    "semente": 2024,
+    "dif_max_vs_metricas_por_semente": 5.551115123125783e-17
+   },
+   {
+    "modelo": "AD",
+    "semente": 42,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "AD",
+    "semente": 123,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "AD",
+    "semente": 2024,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "RF",
+    "semente": 42,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "RF",
+    "semente": 123,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "RF",
+    "semente": 2024,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "GB",
+    "semente": 42,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "GB",
+    "semente": 123,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "GB",
+    "semente": 2024,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "XGB",
+    "semente": 42,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "XGB",
+    "semente": 123,
+    "dif_max_vs_metricas_por_semente": 0.0
+   },
+   {
+    "modelo": "XGB",
+    "semente": 2024,
+    "dif_max_vs_metricas_por_semente": 0.0
+   }
+  ],
+  "nota": "métricas recalculadas a partir das predições gravadas (máscara pós-falha aplicada), sem novo treinamento"
+ },
+ "item9b_bootstrap_agrupado": {
+  "arquivo": "b3_1_bootstrap_agrupado.json",
+  "indicio_de_sementes_compartilhadas": true,
+  "nota": "calculado sempre, como sensibilidade; a interpretação depende do item 3"
+ },
+ "metodo": {
+  "igualdade": "bit a bit nos 52 valores float32 da linha (np.void de 208 bytes; np.unique)",
+  "hash_grupo": "BLAKE2b-128 dos 208 bytes do vetor representativo",
+  "fase": "pré-falha: sample <= 20 (treino) ou <= 160 (teste)",
+  "rotulo_fisico": "faultNumber se sample > início da falha; caso contrário 0",
+  "tipos": "mesma_execucao | mesma_condicao_execucoes_diferentes | condicoes_diferentes (faultNumber distintos)"
+ }
+}

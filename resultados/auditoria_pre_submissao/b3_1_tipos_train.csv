@@ -1,0 +1,4 @@
+tipo,fase,rotulo_fisico,grupos,linhas
+condicoes_diferentes,pos,conflitante,24810,96265
+condicoes_diferentes,pre,igual,10000,210000
+mesma_execucao,pos,igual,2268,4536

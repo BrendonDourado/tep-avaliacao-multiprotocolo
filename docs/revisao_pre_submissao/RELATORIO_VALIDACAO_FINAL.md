@@ -125,3 +125,16 @@ Os arquivos v1 e v2 e os resultados originais foram preservados.
   - o IC da diferença em H5a, na conclusão e na carta;
   - um highlight sobre o voto, que substitui o highlight descritivo.
 - **B3.1:** o script e o documento estão prontos. **A análise real depende de você executar o script** (comando na seção 4 de `B3_1_ANALISE_REPETICOES.md`). Enquanto isso, o manuscrito mantém a formulação conservadora da nota da Tabela 2 ("their origin was not investigated"). **A versão para submissão deve esperar o resultado do B3.1**, como você pediu.
+
+## 9. Resultado do B3.1
+
+- **Origem:** sementes do simulador partilhadas entre condições com o mesmo `simulationRun`. É uma característica da base, não um erro de preparação dos dados.
+- **Teste externo:** sem vazamento (0 vetores em comum com o treino).
+- **Efeitos medidos:**
+  - 1,0% do teste pós-falha tem rótulo conflitante; excluí-lo muda o F1 em +0,002 a +0,004, sem alterar a ordem;
+  - o bootstrap agrupado muda os IC em no máximo 0,0004;
+  - 5,8% da validação é idêntica a linhas de treino (efeito na seleção de hiperparâmetros não medido; declarado).
+- **Conclusões do artigo:** nenhuma mudou. O manuscrito v3 foi atualizado (seções 2.1, 2.4, 4.2, 4.5 e 5, e nota da Tabela 2) e tem 33 páginas.
+- **Pendências opcionais:** item 7 em float64 (`--rdata`, requer pyreadr).
+
+**Com isso, a versão v3 está pronta para submissão do ponto de vista dos resultados.** Restam as decisões da seção 7 (push, P1/P2, data da carta).

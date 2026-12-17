@@ -91,6 +91,7 @@ python auditoria_pre_submissao/b1_voto_majoritario.py --resultados resultados
 python auditoria_pre_submissao/b2_integridade.py --dados . --resultados resultados
 python auditoria_pre_submissao/b3_auditoria_dados.py --resultados resultados
 python auditoria_pre_submissao/b4_ic_media_sementes.py --resultados resultados
+python auditoria_pre_submissao/b3_1_repeticoes.py --resultados resultados   # depois de B1 e B4
 ```
 
 As saídas vão para `resultados/auditoria_pre_submissao/`; nenhum arquivo original é alterado.
@@ -106,5 +107,6 @@ Os arquivos de saída dos scripts B1–B4 estão em `resultados/auditoria_pre_su
 
 - **B1 (voto majoritário, três sementes):** RF 0,883 ± 0,001; XGB 0,862 ± 0,001; GB 0,860 ± 0,001; AD 0,850 ± 0,001 (F1 macro por execução). RF − XGB na média das sementes: 0,021 [IC 95%: 0,018; 0,023]. Em empate, vence a classe de menor índice entre as empatadas. Contar os empates como erro muda o F1 em no máximo 0,002.
 - **B2 (integridade):** SHA-256 dos quatro arquivos (tabela acima); impressão digital do manifesto conferida; cache consistente (4.200.000 linhas de treino e 1.050.000 de validação).
-- **B3 (dados):** nenhuma chave duplicada; vetores idênticos com chaves diferentes dentro da mesma execução e entre condições diferentes, nunca entre execuções da mesma condição; nenhum vetor comum a treino e teste; origem das coincidências não investigada. Distribuição de classes conforme o esperado.
+- **B3 (dados):** nenhuma chave duplicada; vetores idênticos com chaves diferentes dentro da mesma execução e entre condições diferentes, nunca entre execuções da mesma condição; nenhum vetor comum a treino e teste (origem: ver B3.1). Distribuição de classes conforme o esperado.
+- **B3.1 (origem das repetições):** execuções de condições diferentes com o mesmo `simulationRun` partilham a semente do simulador. São idênticas antes da falha (100% das amostras, 500 execuções, todas as falhas) e, nas falhas 8–13, 16–18 e 20, nas primeiras amostras depois dela. No teste pós-falha, 1,0% das amostras tem rótulo físico conflitante; excluí-las muda o F1 macro em +0,002 a +0,004, sem alterar a ordem. O bootstrap agrupado por `simulationRun` muda os limites dos IC em no máximo 0,0004. Ver `docs/revisao_pre_submissao/B3_1_ANALISE_REPETICOES.md`.
 - **B4 (IC da média das sementes):** ver Tabela 6 do artigo e `b4_ic_media_sementes.csv`.

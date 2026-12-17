@@ -176,3 +176,19 @@ O manuscrito passou a 32 páginas. A nota da Tabela 2 ("origin not investigated"
 | V33 | `b3_1_repeticoes.py`, item 9b | Bootstrap alternativo agrupado por simulationRun (21 condições juntas; B = 1000; semente 2026) para os IC de B1 e B4, com os IC originais lado a lado. Análise de sensibilidade; os IC originais não são alterados. |
 | V34 | `B3_1_ANALISE_REPETICOES.md` | Retirada a afirmação de que descartar o trecho pré-falha elimina a dependência entre trajetórias; critérios de decisão para o bootstrap agrupado. |
 | V35 | Manuscrito, 3.6 | "reproduced the P1 and P3 inversion" → "reproduced the inversion observed in P3 (gradient boosting below the tree) …; in P1, which also used 200 fixed iterations, gradient boosting had ranked second". No P1 o GB ficou em 2º lugar; a inversão GB < árvore só ocorreu no P3. |
+
+## 14. Resultados reais do B3.1 (17/12/2026)
+
+Executado pelo autor (log 17:56–17:57). Conferências aprovadas: métricas originais reproduzidas (diferença máxima de 5,6e‑17) e voto do B1 reproduzido (diferença 0). Saídas `b3_1_*` acrescentadas a `resultados/auditoria_pre_submissao/`; os arquivos de B1–B4 recebidos de novo são idênticos aos já gravados.
+
+| # | Onde | Mudança |
+|---|---|---|
+| V36 | Tabela 2, nota | "Their origin was not investigated" → origem identificada: sementes do simulador partilhadas por `simulationRun` entre condições; idênticas antes da falha em 100% das 500 execuções; nas falhas 8–13, 16–18 e 20, também nas primeiras amostras pós-início (mediana de 3 a 41); 1,0% do teste pós-falha com rótulo conflitante; igualdade avaliada bit a bit em precisão simples. |
+| V37 | 2.1 | "500 independent runs" → execuções independentes dentro da condição, mas não entre condições com o mesmo `simulationRun`; "an independent trajectory" → "a trajectory". |
+| V38 | 2.4 | Remissão à análise de sensibilidade do bootstrap agrupado. |
+| V39 | 4.5 | Nova ameaça "Shared simulator seeds": sobreposição treino/validação (498/500 valores de `simulationRun`; 5,8% da validação idêntica a linhas de treino; efeito na seleção não medido); teste externo sem vetores em comum; o descarte do pré-falha não elimina necessariamente a dependência; bootstrap agrupado (limites mudam ≤ 0,0002 em B4 e ≤ 0,0004 no voto; todas as diferenças continuam excluindo o zero); exclusão das linhas conflitantes (+0,002 a +0,004 no F1 macro, ordem inalterada). |
+| V40 | 4.2 | As repetições não explicam o bloco normal–3–9–15 (falhas 3 e 15 divergem na primeira amostra; só 0,7% da falha 9 coincide). |
+| V41 | 5 | Limitações: dados simulados com sementes partilhadas entre condições. |
+| V42 | README, `B3_1_ANALISE_REPETICOES.md` | Resultados reais preenchidos; desfecho dos critérios pré-definidos. |
+
+Manuscrito com 33 páginas. Resumo, highlights e carta sem mudança (as conclusões não mudaram).
