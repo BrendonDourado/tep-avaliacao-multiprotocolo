@@ -1,0 +1,55 @@
+model,seed,subset,samples,macro_f1,mcc
+Logistic regression,42,all post-fault samples,8400000,0.4517115084321255,0.5141533567053234
+Logistic regression,42,without samples repeated across conditions,8314993,0.4537460954071777,0.5168331757288571
+Logistic regression,42,without conflicting-label samples,8314993,0.4537460954071777,0.5168331757288571
+Logistic regression,123,all post-fault samples,8400000,0.4517115084321255,0.5141533567053234
+Logistic regression,123,without samples repeated across conditions,8314993,0.4537460954071777,0.5168331757288571
+Logistic regression,123,without conflicting-label samples,8314993,0.4537460954071777,0.5168331757288571
+Logistic regression,2024,all post-fault samples,8400000,0.4517115084321255,0.5141533567053234
+Logistic regression,2024,without samples repeated across conditions,8314993,0.4537460954071777,0.5168331757288571
+Logistic regression,2024,without conflicting-label samples,8314993,0.4537460954071777,0.5168331757288571
+SVM,42,all post-fault samples,8400000,0.4649212308822798,0.5226516437416694
+SVM,42,without samples repeated across conditions,8314993,0.4669635906075741,0.5254552044399032
+SVM,42,without conflicting-label samples,8314993,0.4669635906075741,0.5254552044399032
+SVM,123,all post-fault samples,8400000,0.4647812089845652,0.5232715374626152
+SVM,123,without samples repeated across conditions,8314993,0.4668052749580699,0.5260649958344414
+SVM,123,without conflicting-label samples,8314993,0.4668052749580699,0.5260649958344414
+SVM,2024,all post-fault samples,8400000,0.4650776026333448,0.5234797981626983
+SVM,2024,without samples repeated across conditions,8314993,0.4671039251397021,0.5262632732610792
+SVM,2024,without conflicting-label samples,8314993,0.4671039251397021,0.5262632732610792
+Decision tree,42,all post-fault samples,8400000,0.7650662736005309,0.746703277572774
+Decision tree,42,without samples repeated across conditions,8314993,0.7692547569490132,0.754060769136956
+Decision tree,42,without conflicting-label samples,8314993,0.7692547569490132,0.754060769136956
+Decision tree,123,all post-fault samples,8400000,0.7650041374029342,0.746641806220441
+Decision tree,123,without samples repeated across conditions,8314993,0.7691918529849331,0.753998843589803
+Decision tree,123,without conflicting-label samples,8314993,0.7691918529849331,0.753998843589803
+Decision tree,2024,all post-fault samples,8400000,0.7650495480176,0.7466878183286876
+Decision tree,2024,without samples repeated across conditions,8314993,0.7692382764764445,0.7540451151720817
+Decision tree,2024,without conflicting-label samples,8314993,0.7692382764764445,0.7540451151720817
+Random Forest,42,all post-fault samples,8400000,0.8019406537008258,0.7868496278381054
+Random Forest,42,without samples repeated across conditions,8314993,0.8063512388041977,0.7945799917126544
+Random Forest,42,without conflicting-label samples,8314993,0.8063512388041977,0.7945799917126544
+Random Forest,123,all post-fault samples,8400000,0.8020973036141548,0.7869832141807698
+Random Forest,123,without samples repeated across conditions,8314993,0.8065241301288777,0.7947272878197861
+Random Forest,123,without conflicting-label samples,8314993,0.8065241301288777,0.7947272878197861
+Random Forest,2024,all post-fault samples,8400000,0.8021552023955932,0.7870398981796144
+Random Forest,2024,without samples repeated across conditions,8314993,0.8065756603129489,0.7947820575170085
+Random Forest,2024,without conflicting-label samples,8314993,0.8065756603129489,0.7947820575170085
+Gradient boosting,42,all post-fault samples,8400000,0.8098010757214243,0.7972162778502679
+Gradient boosting,42,without samples repeated across conditions,8314993,0.8141436483952094,0.804770628298469
+Gradient boosting,42,without conflicting-label samples,8314993,0.8141436483952094,0.804770628298469
+Gradient boosting,123,all post-fault samples,8400000,0.8068658971463775,0.7940715504058387
+Gradient boosting,123,without samples repeated across conditions,8314993,0.8111799853547397,0.8015877635882626
+Gradient boosting,123,without conflicting-label samples,8314993,0.8111799853547397,0.8015877635882626
+Gradient boosting,2024,all post-fault samples,8400000,0.8101725119888725,0.7974690507085845
+Gradient boosting,2024,without samples repeated across conditions,8314993,0.8145126279499173,0.8050192740607158
+Gradient boosting,2024,without conflicting-label samples,8314993,0.8145126279499173,0.8050192740607158
+XGBoost,42,all post-fault samples,8400000,0.8237111068824716,0.8109801126791141
+XGBoost,42,without samples repeated across conditions,8314993,0.8281814715621246,0.8187751277547125
+XGBoost,42,without conflicting-label samples,8314993,0.8281814715621246,0.8187751277547125
+XGBoost,123,all post-fault samples,8400000,0.8238234038326017,0.8111357607514514
+XGBoost,123,without samples repeated across conditions,8314993,0.8283057309391241,0.8189437614869023
+XGBoost,123,without conflicting-label samples,8314993,0.8283057309391241,0.8189437614869023
+XGBoost,2024,all post-fault samples,8400000,0.8236727565744308,0.8109222169217736
+XGBoost,2024,without samples repeated across conditions,8314993,0.8281449863723441,0.8187255670457596
+XGBoost,2024,without conflicting-label samples,8314993,0.8281449863723441,0.8187255670457596

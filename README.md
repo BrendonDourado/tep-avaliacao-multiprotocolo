@@ -1,112 +1,153 @@
-# Avaliação multiprotocolo de métodos clássicos de aprendizado de máquina no diagnóstico de falhas do Tennessee Eastman Process
+# Multi-protocol evaluation of classical machine learning for fault diagnosis in the Tennessee Eastman process
 
-Código, manifestos e resultados do artigo:
+Code, split manifest, results and pre-submission audits for the manuscript:
 
-> ROCHA, A. R. F.; BERNARDO, A. F. S.; SANTOS, B. E. D.; COELHO, C. J. *Predictive performance and computational cost of classical machine learning for fault diagnosis in the Tennessee Eastman process: a multi-protocol evaluation*. Manuscrito submetido à *Computers & Chemical Engineering*, 2026.
+> Rocha, A.R.F., Bernardo, A.F.S., Santos, B.E.D., Coelho, C.J. *Predictive performance and computational cost of classical machine learning for fault diagnosis in the Tennessee Eastman process: a multi-protocol evaluation.* Manuscript submitted to *Computers & Chemical Engineering*.
 
-Repositório: https://github.com/BrendonDourado/tep-avaliacao-multiprotocolo
+Portuguese version: [README.pt.md](README.pt.md). The internal review documents in `docs/revisao_pre_submissao/` are in Portuguese; their scientific content is summarized below.
 
-> **Branch `revisao-pre-submissao`.** Contém as correções documentais da revisão pré-submissão (dez/2026). A versão anterior está preservada no `main` e na tag `v1.0-pre-revisao`. As mudanças e suas justificativas estão em `CHANGELOG_CIENTIFICO.md`.
+> **Branches.** The pre-review state is preserved on `main` and in tag `v1.0-pre-revisao`. Branch `revisao-pre-submissao` adds the pre-submission corrections, audits and documentation. The scientific changelog (in Portuguese) is `docs/revisao_pre_submissao/CHANGELOG_CIENTIFICO.md`.
 
-## Conteúdo
+## What the study does
 
-| Caminho | O que é |
+Six classical classifiers (logistic regression, linear SVM, decision tree, Random Forest, histogram gradient boosting, XGBoost) are compared for 21-class TEP fault diagnosis. The comparison uses three independently implemented protocols (P1, P2, P3) and the unified protocol (PU) contained in this repository. The PU:
+- splits by complete simulation run (400 training and 100 validation runs per class, seed 42);
+- trains on 5.25 million samples with three seeds (42, 123, 2024);
+- evaluates one set of test predictions under three pre-fault labelling conventions;
+- includes two configuration ablations.
+
+## Contents
+
+| Path | Content |
 | --- | --- |
-| `experimento_unificado.py` | Script do protocolo unificado (PU): preparação, busca de hiperparâmetros, treino final, estatística, piloto, figuras e ablações. **Ver "Versão do código" abaixo.** |
-| `requirements.txt` | Dependências; as versões registradas na execução estão fixadas |
-| `resultados/manifesto_divisao.json` | Execuções de treino e validação por classe (semente 42) e impressão digital SHA-256 |
-| `resultados/config_congelada.json` | Configurações congeladas pela validação antes do teste |
-| `resultados/busca_hiperparametros.csv` | Grade completa avaliada na validação |
-| `resultados/metricas_*.csv` | F1 macro, MCC e acurácias por modelo, semente e convenção de rótulo; métricas por classe |
-| `resultados/bootstrap_*.csv`, `friedman.json`, `wilcoxon_holm.csv` | Inferência estatística por execução (predições da semente 42) |
-| `resultados/custos.csv` | Tempos de treino e inferência, tamanho do modelo e aumento máximo de memória (ver "Unidades") |
-| `resultados/voto_majoritario.csv`, `piloto_*.csv` | Avaliação por execução (semente 42) e efeito da unidade de divisão |
-| `resultados/ablacao.csv` | Ablações de configurações (RF com profundidade 30; GB sem parada antecipada, 200 iterações) |
-| `resultados/ambiente.json` | Equipamento e versões das bibliotecas |
-| `resultados/log.txt` | Log de execução (registra horas, sem datas; as datas vêm do registro de data dos arquivos) |
-| `auditoria_pre_submissao/` | Scripts B1–B4 da revisão pré-submissão, que só leem resultados existentes |
-| `figuras_manuscrito/` | Script e valores de entrada das Figuras 1–4 do manuscrito |
-| `material_suplementar/S1_trabalhos_tabela1.md` | Os treze trabalhos da Tabela 1 |
-| `artigo/` | PDF e figuras da versão anterior (SODEBRAS) |
+| `experimento_unificado.py` | Unified protocol: data preparation, hyperparameter search, final training, statistics, splitting-unit pilot, figures and ablations. **See "Code version" below.** |
+| `requirements.txt` | Dependencies; the versions recorded during the run are pinned |
+| `resultados/manifesto_divisao.json` | Training and validation runs per class (seed 42) and SHA-256 fingerprint |
+| `resultados/config_congelada.json` | Configurations frozen on validation before testing |
+| `resultados/busca_hiperparametros.csv` | Full grid evaluated on validation |
+| `resultados/metricas_*.csv` | Macro F1, MCC and accuracies by model, seed and labelling convention; per-class metrics |
+| `resultados/bootstrap_*.csv`, `friedman.json`, `wilcoxon_holm.csv` | Run-level statistical inference (seed-42 predictions) |
+| `resultados/custos.csv` | Training and inference time, model size and maximum memory increase (see "Units") |
+| `resultados/voto_majoritario.csv`, `piloto_*.csv` | Run-level evaluation (seed 42) and splitting-unit pilot |
+| `resultados/ablacao.csv` | Ablations (Random Forest with maximum depth 30; gradient boosting without early stopping, 200 iterations) |
+| `resultados/ambiente.json` | Hardware and library versions |
+| `resultados/log.txt` | Execution log (times only; dates come from file timestamps) |
+| `auditoria_pre_submissao/` | Pre-submission audit scripts B1–B4 and B3.1 (read-only with respect to the original results) |
+| `resultados/auditoria_pre_submissao/` | Outputs of B1–B4 and B3.1 and their log |
+| `figuras_manuscrito/` | Script and input values for Figures 1–4 |
+| `material_suplementar/` | Supplementary Material S1 (Portuguese source, `S1_trabalhos_tabela1.md`), S2 data tables (`S2_data/`) and the scripts that build `Supplementary_Material.docx` (S1 in English and S2) |
+| `artigo/` | PDF and figures of an earlier Portuguese version of the study |
 
-## Dados
+Not included: the dataset, the data cache (`resultados/cache/`), the stored predictions (`resultados/predicoes/`) and the trained models (`resultados/modelos/`; the Random Forest file alone is 5.1 GiB). They are excluded by `.gitignore`.
 
-Os dados não estão no repositório. Baixe os quatro arquivos `.RData` de Rieth et al. (2017) no Harvard Dataverse: https://doi.org/10.7910/DVN/6C3JR1. SHA-256 das cópias usadas (conferidas pelo script B2 em 17/12/2026; `resultados/auditoria_pre_submissao/b2_integridade.json`):
+## Data
 
-| Arquivo | SHA-256 | Bytes |
+Download the four `.RData` files of Rieth et al. (2017) from the Harvard Dataverse: https://doi.org/10.7910/DVN/6C3JR1. SHA-256 of the copies used (checked by script B2 on 17 Dec 2026; `resultados/auditoria_pre_submissao/b2_integridade.json`):
+
+| File | SHA-256 | Bytes |
 | --- | --- | --- |
-| TEP_FaultFree_Training.RData | `12d1055b852763fac09ef36bd7c9612a800c8bf7b6f75f344d12119206f9e940` | 24.678.017 |
-| TEP_Faulty_Training.RData | `058df8bd90c5f575f44d2f6085bdd3bc3662e3e9cc25a50e34af42be3748952b` | 494.063.194 |
-| TEP_FaultFree_Testing.RData | `4f45afafa469793eeb7203fb9ed10ed0b1724c73c9c95537f15a0889ade0ebd4` | 47.327.663 |
-| TEP_Faulty_Testing.RData | `c2f1aabc77498efda4d5f9ad81ecc829e2fcd98752b84cf5b2a06558cabacc36` | 836.882.037 |
+| TEP_FaultFree_Training.RData | `12d1055b852763fac09ef36bd7c9612a800c8bf7b6f75f344d12119206f9e940` | 24,678,017 |
+| TEP_Faulty_Training.RData | `058df8bd90c5f575f44d2f6085bdd3bc3662e3e9cc25a50e34af42be3748952b` | 494,063,194 |
+| TEP_FaultFree_Testing.RData | `4f45afafa469793eeb7203fb9ed10ed0b1724c73c9c95537f15a0889ade0ebd4` | 47,327,663 |
+| TEP_Faulty_Testing.RData | `c2f1aabc77498efda4d5f9ad81ecc829e2fcd98752b84cf5b2a06558cabacc36` | 836,882,037 |
 
-## Versão do código (leia antes de reproduzir)
+## Code version (read before reproducing)
 
-- **A versão exata do script usada na execução principal (9–10/11/2026) não foi arquivada.** O arquivo deste repositório foi modificado em 11/11/2026 para incluir a etapa `ablacao`, e depois recebeu as correções documentais desta revisão. Ele **não** deve ser tratado como a versão original.
-- Diferenças conhecidas em relação à execução principal:
-  - SVM: os modelos salvos têm `max_iter=50` e convergiram em 30 épocas. A versão de 11/11 trazia 200. Esta versão volta a 50, valor lido nos próprios modelos. A diferença não altera o resultado, porque a parada ocorreu antes de ambos os limites.
-  - Uma versão anterior do script (do início do projeto) difere também na forma de gravar `custos.csv` e de escrever a máscara da convenção pós-falha. Não se sabe qual das duas formas foi executada. As duas máscaras são logicamente equivalentes, e `custos.csv` contém as 18 linhas esperadas (6 modelos × 3 sementes), sem duplicatas.
-- **Equivalência:** como a versão executada não foi preservada, a equivalência entre ela e a versão publicada não pode ser verificada por completo. Os resultados do artigo foram conferidos contra os artefatos gravados da execução (modelos, predições, configurações congeladas, métricas e log), e não regenerados com este script.
-- Esta versão acrescenta verificações que não entram no cálculo das métricas:
-  - a verificação do SHA-256 do manifesto;
-  - a verificação de compatibilidade do cache, que recusa um cache `--rapido` ou `--sintetico` numa execução completa.
+- **The exact version of the script used in the main run (9–10 Nov 2026) was not preserved.** The file in this repository was modified on 11 Nov 2026 to add the `ablacao` stage and later received the documentation fixes of the pre-submission review. It must **not** be treated as the original version.
+- Known differences from the main run:
+  - **SVM.** The stored models have `max_iter=50` and converged after 30 epochs. The 11 Nov version had 200; this version restores 50, the value read from the stored models. Because training stopped before either limit, the difference does not change the result.
+  - **`custos.csv` and the post-fault mask.** An earlier version of the script (from the start of the project) also differs in how it writes `custos.csv` and the post-fault mask. It is not known which of the two forms was executed. The two masks are logically equivalent, and `custos.csv` holds the 18 expected rows (6 models × 3 seeds) without duplicates.
+- **Equivalence.** Because the executed version was not preserved, its equivalence to the published version cannot be fully verified. The results in the manuscript were checked against the stored artefacts of the run (models, predictions, frozen configurations, metrics and log); they were not regenerated with this script.
+- **Added checks.** This version adds checks that do not enter the computation of the metrics:
+  - verification of the manifest SHA-256;
+  - a cache-compatibility check that refuses a `--rapido` or `--sintetico` cache in a full run.
 
-## Impressão digital do manifesto (SHA-256)
+## Split-manifest fingerprint (SHA-256)
 
 `8fa78e209c2fc800e98a5c4a9faa8d2766c25795d99a8a57ed879e13dd03bb67`
 
-**Procedimento:**
-
 ```python
-man = {"semente": 42, "treino": {c: [...]}, "validacao": {c: [...]}}   # c = classe como int (0..20)
+man = {"semente": 42, "treino": {c: [...]}, "validacao": {c: [...]}}   # c = class as int (0..20)
 sha256(json.dumps(man, sort_keys=True).encode("utf-8"))
 ```
 
-Ao reler `manifesto_divisao.json`, as chaves de classe viram texto ("0", "1", "10", …) e `sort_keys` muda a ordem. Converta-as para `int` antes de recalcular, como fazem `hash_manifesto()` e o script B2. O modo sintético de teste (`--sintetico --rapido`) produz outro manifesto, com hash `091129ecf5aab406…`; esse valor **não** corresponde ao experimento.
+When `manifesto_divisao.json` is read back, the class keys become strings ("0", "1", "10", …) and `sort_keys` changes their order. Convert them to `int` before recomputing, as `hash_manifesto()` and script B2 do. The synthetic test mode (`--sintetico --rapido`) produces another manifest, with hash `091129ecf5aab406…`; that value does **not** correspond to the experiment.
 
-## Unidades
+## Units
 
-- Tamanhos de modelo e memória em `custos.csv` estão em **MiB** (2²⁰ bytes), embora as colunas se chamem `tamanho_mb` e `pico_mem_*_mb`.
-- `pico_mem_treino_mb` é o **maior aumento** do RSS do processo durante o ajuste, em relação ao RSS antes do ajuste (que já inclui ≈3,5 GiB de dados carregados), amostrado a cada 50 ms. Não é o pico absoluto.
+- **Model size and memory** in `custos.csv` are in **MiB** (2²⁰ bytes), although the columns are named `tamanho_mb` and `pico_mem_*_mb`.
+- **`pico_mem_treino_mb`** is the **largest increase** of the process RSS during fitting, sampled every 50 ms, relative to the RSS before fitting (which already includes ≈3.5 GiB of loaded data). It is not the absolute peak.
 
-## Como reproduzir
+## How to reproduce
 
 ```
 pip install -r requirements.txt
-python experimento_unificado.py --etapa tudo --dados <pasta com os .RData>
-python experimento_unificado.py --etapa ablacao --dados <pasta com os .RData>
+python experimento_unificado.py --etapa tudo --dados <folder with the .RData files>
+python experimento_unificado.py --etapa ablacao --dados <folder with the .RData files>
 python figuras_manuscrito/gerar_figuras_manuscrito.py --resultados resultados
 ```
 
-Teste rápido (minutos): `python experimento_unificado.py --etapa tudo --rapido --sintetico --saida teste_rapido`. Use sempre outra `--saida`; a verificação de cache recusa misturar os modos.
+**Quick test (minutes).** Run `python experimento_unificado.py --etapa tudo --rapido --sintetico --saida teste_rapido`. Always use a separate `--saida`: the cache check refuses to mix modes.
 
-**Ambiente usado:** AMD Ryzen 7 5700X (8 núcleos), 32 GB, Windows 11, Python 3.14.5, scikit-learn 1.9.1, XGBoost 3.4.1. O limite de threads foi de 8 para todos os modelos; a árvore de decisão do scikit-learn é sequencial. O experimento completo levou cerca de 12 horas.
+**Environment of the main run.**
+- AMD Ryzen 7 5700X (8 cores), 32 GB RAM, Windows 11;
+- Python 3.14.5, numpy 2.4.6, pandas 3.0.3, scikit-learn 1.9.1, XGBoost 3.4.1;
+- thread limit of 8 for all models (the scikit-learn decision tree is sequential);
+- the full experiment took about 12 hours.
 
-### Revisão pré-submissão (sem novo treinamento)
+**Unrecorded versions.** The versions of scipy, pyreadr, psutil, joblib and matplotlib were not recorded and are therefore not pinned.
 
-Na pasta que contém `resultados/` e os `.RData`:
+### Pre-submission audits (no retraining)
+
+From the folder that contains `resultados/` and the `.RData` files:
 
 ```
 python auditoria_pre_submissao/b1_voto_majoritario.py --resultados resultados
 python auditoria_pre_submissao/b2_integridade.py --dados . --resultados resultados
 python auditoria_pre_submissao/b3_auditoria_dados.py --resultados resultados
 python auditoria_pre_submissao/b4_ic_media_sementes.py --resultados resultados
-python auditoria_pre_submissao/b3_1_repeticoes.py --resultados resultados   # depois de B1 e B4
+python auditoria_pre_submissao/b3_1_repeticoes.py --resultados resultados   # after B1 and B4
+python material_suplementar/build_s2_data.py resultados/auditoria_pre_submissao material_suplementar/S2_data
+python material_suplementar/build_sup.py
 ```
 
-As saídas vão para `resultados/auditoria_pre_submissao/`; nenhum arquivo original é alterado.
+These scripts read the stored cache, manifest and predictions, and write only to `resultados/auditoria_pre_submissao/`. B3.1 stops with an error if any stored prediction has an unexpected length, or if it does not reproduce `metricas_por_semente.csv` and the B1 vote.
 
-## Protocolos P1, P2 e P3
+## Audit results
 
-- **P3:** código e resultados públicos em https://github.com/ricardoarfr/MEI0028-modelagem-e-simulacao.
-- **P1 e P2:** o código ainda não está publicado. A publicação depende da autorização dos respectivos autores. As configurações estão nas Tabelas 3 e 4 do artigo, e os valores usados nas figuras estão em `figuras_manuscrito/valores_protocolos_individuais.csv`, com a fonte de cada número.
+| Audit | Result |
+| --- | --- |
+| **B1 – run-level majority vote, three seeds** | Run-level macro F1: Random Forest 0.883 ± 0.001; XGBoost 0.862 ± 0.001; gradient boosting 0.860 ± 0.001; decision tree 0.850 ± 0.001. Random Forest − XGBoost: 0.021 (95% CI 0.018–0.023) for the three-seed mean. Ties go to the lowest class index among the tied classes; counting ties as errors changes macro F1 by at most 0.002. |
+| **B2 – integrity** | SHA-256 of the four data files (table above); manifest fingerprint verified; cache consistent (4,200,000 training and 1,050,000 validation rows). |
+| **B3 – data** | No duplicated (faultNumber, simulationRun, sample) key. Identical feature vectors occur within runs and across conditions, never across runs of the same condition. No vector is shared between training and test. Class distribution as expected. |
+| **B3.1 – origin of the repetitions** | See below. |
+| **B4 – CI of the three-seed mean** | Table 6 of the manuscript and `b4_ic_media_sementes.csv`. |
 
-## Resultados das verificações pré-submissão (B1–B4)
+**B3.1 in detail.**
+- **Shared seeds.** Runs of different conditions with the same `simulationRun` share the simulator's random number generator state. They are bitwise identical (float32) before fault onset in 100% of the samples, in all 500 runs of every fault and in both partitions. For faults 8–13, 16–18 and 20 they also stay identical during the first post-onset samples.
+- **Conflicting labels.** In the post-fault test convention, 1.0% of the samples carry conflicting physical labels; with the 52 instantaneous variables, no classifier can separate them. Excluding them changes macro F1 by +0.0020 to +0.0045, without changing the ranking.
+- **Grouped bootstrap.** A bootstrap grouped by `simulationRun` (21 conditions together) changes the PU interval bounds by at most 0.0004.
 
-Os arquivos de saída dos scripts B1–B4 estão em `resultados/auditoria_pre_submissao/`. Eles foram gerados a partir dos modelos, predições e cache da execução principal, sem novo treinamento, e não substituem nenhum arquivo original.
+Details: Supplementary Material S2 and `docs/revisao_pre_submissao/B3_1_ANALISE_REPETICOES.md`.
 
-- **B1 (voto majoritário, três sementes):** RF 0,883 ± 0,001; XGB 0,862 ± 0,001; GB 0,860 ± 0,001; AD 0,850 ± 0,001 (F1 macro por execução). RF − XGB na média das sementes: 0,021 [IC 95%: 0,018; 0,023]. Em empate, vence a classe de menor índice entre as empatadas. Contar os empates como erro muda o F1 em no máximo 0,002.
-- **B2 (integridade):** SHA-256 dos quatro arquivos (tabela acima); impressão digital do manifesto conferida; cache consistente (4.200.000 linhas de treino e 1.050.000 de validação).
-- **B3 (dados):** nenhuma chave duplicada; vetores idênticos com chaves diferentes dentro da mesma execução e entre condições diferentes, nunca entre execuções da mesma condição; nenhum vetor comum a treino e teste (origem: ver B3.1). Distribuição de classes conforme o esperado.
-- **B3.1 (origem das repetições):** execuções de condições diferentes com o mesmo `simulationRun` partilham a semente do simulador. São idênticas antes da falha (100% das amostras, 500 execuções, todas as falhas) e, nas falhas 8–13, 16–18 e 20, nas primeiras amostras depois dela. No teste pós-falha, 1,0% das amostras tem rótulo físico conflitante; excluí-las muda o F1 macro em +0,002 a +0,004, sem alterar a ordem. O bootstrap agrupado por `simulationRun` muda os limites dos IC em no máximo 0,0004. Ver `docs/revisao_pre_submissao/B3_1_ANALISE_REPETICOES.md`.
-- **B4 (IC da média das sementes):** ver Tabela 6 do artigo e `b4_ic_media_sementes.csv`.
+## Known limitations
+
+- **Independence between conditions.** Run-level splitting does not make runs of different conditions independent when they share a `simulationRun` value.
+  - The split manifest shuffled each class separately, so 498 of the 500 `simulationRun` values fall in training for some classes and in validation for others, and 5.8% of the validation samples are identical to training samples. Hyperparameter selection may therefore have been optimistic; the extent was not measured.
+  - **Recommendation:** in future splits, assign all runs that share a `simulationRun` value to the same partition.
+- **Statistical tests.** The Friedman and Wilcoxon–Holm tests and the class-stratified run-level bootstrap do not account for the dependence between conditions. The grouped bootstrap was run for the PU only, as a sensitivity analysis.
+- **Float64 not checked.** Identity of vectors was established in float32 and not re-checked in float64.
+- **Code version.** The executed version of the PU script was not preserved (see above).
+- **Training-run variation.** Bootstrap intervals are conditional on the trained models: training runs were fixed across seeds, and the variation from other selections of training runs was not measured.
+- **Early stopping.** The internal early-stopping validation of the PU gradient boosting was drawn by individual samples.
+- **Ablations.** The gradient boosting ablation changes three factors at once (early stopping, number of iterations, share of data used for fitting) and does not separate them.
+- **Simulated data.** All data come from a single generator.
+
+## Protocols P1, P2 and P3
+
+- **P3:** code and results are public at https://github.com/ricardoarfr/MEI0028-modelagem-e-simulacao.
+- **P1 and P2:** their code is not publicly released. The configurations are given in Tables 3 and 4 of the manuscript, and the values used in the figures are listed, with their sources, in `figuras_manuscrito/valores_protocolos_individuais.csv`.
+
+## Licence
+
+No licence has been chosen yet; until one is added, default copyright applies.

@@ -192,3 +192,44 @@ Executado pelo autor (log 17:56–17:57). Conferências aprovadas: métricas ori
 | V42 | README, `B3_1_ANALISE_REPETICOES.md` | Resultados reais preenchidos; desfecho dos critérios pré-definidos. |
 
 Manuscrito com 33 páginas. Resumo, highlights e carta sem mudança (as conclusões não mudaram).
+
+---
+
+# EXP-004: finalização para submissão (17/12/2026)
+
+Base: revisão cruzada do B3.1 e do manuscrito feita com o ChatGPT. Sem novo treinamento e sem novos resultados: todos os números vêm das saídas já gravadas de B1–B4 e B3.1.
+
+## 15. Manuscrito v4 (`Manuscript_CACE_TEP_v4.docx` / `.pdf`; 33 páginas; resumo com 249 palavras)
+
+| # | Onde | Mudança |
+|---|---|---|
+| W1 | 2.2 | Explicitado que a divisão por execução não torna independentes execuções de condições diferentes com o mesmo `simulationRun`. |
+| W2 | Introdução | "500 independent runs per condition" → "500 runs per condition generated with different random seeds". |
+| W3 | 4.5 | Retirado "slightly": "hyperparameter selection may therefore have been optimistic, to an extent that was not measured". |
+| W4 | 4.5 | Nova ameaça "Statistical tests and dependence between conditions": Friedman, Wilcoxon–Holm e bootstrap por execução não consideram a dependência entre condições; o bootstrap agrupado vale **só para o PU** e não valida os testes de postos nem as análises de P1, P2 e P3. |
+| W5 | 4.5 | Faixa da exclusão das amostras conflitantes: +0,0020 a +0,0045 (antes, "0.002 to 0.004"). |
+| W6 | 4.5 e nota da Tabela 2 | Igualdade verificada em float32 e não refeita em float64. Amostras conflitantes inseparáveis "por qualquer classificador que use apenas as 52 variáveis instantâneas" (antes, sem restrição). |
+| W7 | 5 | Recomendação: em futuras divisões de treino e validação, colocar na mesma partição todas as execuções que compartilham um `simulationRun`. |
+| W8 | 2.4, 4.5, Disponibilidade de dados | Remissões ao Material Suplementar S2. |
+| W9 | Declaração de IA | Inclui os scripts de auditoria (Claude) e a revisão crítica dos scripts (ChatGPT); os scripts de auditoria foram executados pelos autores. Formato conferido com o Guide for Authors atual. |
+| W10 | Rodapé | Numeração de página duplicada corrigida: o número da página recebia também a numeração de linhas (`suppressLineNumbers`). |
+
+## 16. Material suplementar (`Supplementary_Material.docx` + `S2_data/`)
+
+- **S1 traduzido para o inglês.** O conteúdo é o do `S1_trabalhos_tabela1.md`.
+- **S2 novo:**
+  - método de igualdade (float32, bit a bit, hashes BLAKE2b, SHA-256 das tabelas de grupos);
+  - origem das repetições (Tabela S2.1);
+  - sensibilidade à exclusão das amostras conflitantes (Tabela S2.2);
+  - IC estratificados e agrupados dos modelos (S2.3), das 15 diferenças pareadas em F1 macro e MCC (S2.4) e do voto RF − XGB por semente (S2.5).
+- Os CSV com precisão completa são gerados por `material_suplementar/build_s2_data.py`; o DOCX, por `build_sup.py`.
+
+## 17. Repositório
+
+- `README.md` em inglês, com conteúdo, dados e hashes, versão do código, reprodução, auditorias, limitações conhecidas, situação de P1/P2/P3 e licença (ainda não escolhida). A versão em português foi mantida em `README.pt.md`.
+- Ficam fora do repositório, pelo `.gitignore`, o cache, as predições, os modelos e os `.RData`.
+
+## 18. Highlights e carta
+
+- Highlights: sem mudança de conteúdo (5 itens, 58–82 caracteres); arquivo renomeado para `Highlights.docx`.
+- Carta: data retirada (a data efetiva entra no dia do envio); menção às sementes compartilhadas identificadas na auditoria (S2).
