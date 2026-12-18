@@ -1,5 +1,7 @@
 # Multi-protocol evaluation of classical machine learning for fault diagnosis in the Tennessee Eastman process
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25389443.svg)](https://doi.org/10.5281/zenodo.25389443)
+
 Code, split manifest, results and pre-submission audits for the manuscript:
 
 > Rocha, A.R.F., Bernardo, A.F.S., Santos, B.E.D., Coelho, C.J. *Predictive performance and computational cost of classical machine learning for fault diagnosis in the Tennessee Eastman process: a multi-protocol evaluation.* Manuscript submitted to *Computers & Chemical Engineering*.
@@ -158,4 +160,4 @@ Results, tables and documentation are provided to support the article.
 
 ## How to cite
 
-See `CITATION.cff`. The archived release (v1.0.0) will have a Zenodo DOI, which will be added here once issued.
+See `CITATION.cff`. Release v1.0.0, which corresponds to the submitted manuscript, is archived on Zenodo: https://doi.org/10.5281/zenodo.25389443

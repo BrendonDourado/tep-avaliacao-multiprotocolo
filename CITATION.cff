@@ -3,6 +3,8 @@ message: "If you use this code or these results, please cite the article (and th
 title: "Multi-protocol evaluation of classical machine learning for fault diagnosis in the Tennessee Eastman process: code, split manifest, results and audits"
 type: software
 version: 1.0.0
+doi: "10.5281/zenodo.25389443"
+date-released: "2026-12-18"
 license: MIT
 repository-code: "https://github.com/BrendonDourado/tep-avaliacao-multiprotocolo"
 authors:

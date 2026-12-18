@@ -114,4 +114,4 @@ Os arquivos de saída dos scripts B1–B4 estão em `resultados/auditoria_pre_su
 
 ## Licença
 
-O código-fonte escrito pelos autores (arquivos `*.py`) é distribuído sob a licença MIT (`LICENSE`). A licença não cobre nem relicencia os dados TEP de Rieth et al. (2017), que não são redistribuídos aqui; o código e os resultados do P3; e o texto do manuscrito. Como citar: `CITATION.cff`.
+O código-fonte escrito pelos autores (arquivos `*.py`) é distribuído sob a licença MIT (`LICENSE`). A licença não cobre nem relicencia os dados TEP de Rieth et al. (2017), que não são redistribuídos aqui; o código e os resultados do P3; e o texto do manuscrito. Como citar: `CITATION.cff`. Versão v1.0.0 arquivada no Zenodo: https://doi.org/10.5281/zenodo.25389443
