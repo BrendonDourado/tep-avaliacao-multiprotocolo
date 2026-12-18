@@ -29,7 +29,6 @@ Repositório: https://github.com/BrendonDourado/tep-avaliacao-multiprotocolo
 | `auditoria_pre_submissao/` | Scripts B1–B4 da revisão pré-submissão, que só leem resultados existentes |
 | `figuras_manuscrito/` | Script e valores de entrada das Figuras 1–4 do manuscrito |
 | `material_suplementar/S1_trabalhos_tabela1.md` | Os treze trabalhos da Tabela 1 |
-| `artigo/` | PDF e figuras da versão anterior (SODEBRAS) |
 
 ## Dados
 
@@ -112,3 +111,7 @@ Os arquivos de saída dos scripts B1–B4 estão em `resultados/auditoria_pre_su
 - **B3 (dados):** nenhuma chave duplicada; vetores idênticos com chaves diferentes dentro da mesma execução e entre condições diferentes, nunca entre execuções da mesma condição; nenhum vetor comum a treino e teste (origem: ver B3.1). Distribuição de classes conforme o esperado.
 - **B3.1 (origem das repetições):** execuções de condições diferentes com o mesmo `simulationRun` partilham a semente do simulador. São idênticas antes da falha (100% das amostras, 500 execuções, todas as falhas) e, nas falhas 8–13, 16–18 e 20, nas primeiras amostras depois dela. No teste pós-falha, 1,0% das amostras tem rótulo físico conflitante; excluí-las muda o F1 macro em +0,0020 a +0,0045, sem alterar a ordem. O bootstrap agrupado por `simulationRun` muda os limites dos IC em no máximo 0,0004. Ver `docs/revisao_pre_submissao/B3_1_ANALISE_REPETICOES.md`.
 - **B4 (IC da média das sementes):** ver Tabela 6 do artigo e `b4_ic_media_sementes.csv`.
+
+## Licença
+
+O código-fonte escrito pelos autores (arquivos `*.py`) é distribuído sob a licença MIT (`LICENSE`). A licença não cobre nem relicencia os dados TEP de Rieth et al. (2017), que não são redistribuídos aqui; o código e os resultados do P3; e o texto do manuscrito. Como citar: `CITATION.cff`.

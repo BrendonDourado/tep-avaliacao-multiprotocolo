@@ -233,3 +233,18 @@ Base: revisão cruzada do B3.1 e do manuscrito feita com o ChatGPT. Sem novo tre
 
 - Highlights: sem mudança de conteúdo (5 itens, 58–82 caracteres); arquivo renomeado para `Highlights.docx`.
 - Carta: data retirada (a data efetiva entra no dia do envio); menção às sementes compartilhadas identificadas na auditoria (S2).
+
+---
+
+# EXP-005: preparação operacional da submissão (17/12/2026)
+
+Sem novo treinamento e sem mudança de resultados.
+
+| # | Onde | Mudança |
+|---|---|---|
+| X1 | Histórico a publicar | Branch `publicacao-v1.0.0`, reescrito a partir do `main`. Tira do histórico novo um caminho pessoal do Windows, um caminho local de exemplo nos comentários do B3.1 e as linhas `Claude-Session` das mensagens de commit; mantém o `Co-Authored-By` (uso de IA declarado). O branch privado `revisao-pre-submissao` foi preservado sem mudança. |
+| X2 | `artigo/` | Retirada da versão pública atual (a cópia privada foi preservada fora do repositório). Continua no histórico já público do `main`. |
+| X3 | `LICENSE`, `CITATION.cff`, `.zenodo.json` | MIT só para o código escrito pelos autores. Os dados de Rieth et al., o P3 e o texto do manuscrito não são relicenciados. Metadados de citação e do Zenodo. Tudo depende da aprovação dos autores. |
+| X4 | `figuras_manuscrito/` | Opção `--formatos` (png, pdf, eps, tiff). PDF vetorial com fontes embutidas e TIFF RGB a 600 dpi com LZW. Os PNG regerados são idênticos pixel a pixel aos do manuscrito. Saídas em `figuras_manuscrito/saida/`. |
+| X5 | Manuscrito, 2.4 e legenda da Fig. 1 | Política de imagens da Elsevier: as Figs. 2–4 são visualizações de dados, então ferramenta, versão e desenvolvedor são informados nos Métodos. A Fig. 1 é ilustrativa, então a ferramenta e o uso são informados na legenda. A declaração de IA também cita o código das figuras. |
+| X6 | Introdução e S1 | Khan et al. (2026): o texto publicado descreve 21 modos de falha e não identifica a versão da base; o uso da base de Rieth não pôde ser confirmado. A avaliação dos critérios da Tabela 1 não muda. |

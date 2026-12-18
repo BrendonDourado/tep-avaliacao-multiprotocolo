@@ -43,6 +43,7 @@ H("Search strategy", 2)
 P("Stage 1 – studies using the same dataset. OpenAlex was searched in full text for markers specific to the dataset of Rieth et al. (2017): its registry code 6C3JR1 and the field names simulationRun, faultNumber and TEP_Faulty_Training. The search returned 101 works citing the dataset and 31 citing the paper that describes it; five of them apply classical machine learning to the dataset.")
 P("Stage 2 – sample of recent studies. Crossref, OpenAlex and Semantic Scholar were searched for 2021–2026 works combining the process name with the evaluated methods (decision tree, Random Forest, gradient boosting, XGBoost, SVM, logistic regression and multiclass fault classification). Of fifteen works located, eight were read in full and included. Stage 2 is a sample, not a systematic review.")
 P("Only works with accessible full text were considered. DOIs were checked in Crossref.")
+P("Note on Khan et al. (2026): this study was retrieved in stage 1 of the P3 audit, but its published text does not cite Rieth et al. (2017), does not contain the dataset markers and describes 22 operating conditions (normal operation and 21 fault modes), whereas the dataset of Rieth et al. has 20 faults. It splits the data by run and labels the files FaultFree and Faulty, consistent with that dataset, but its use of the dataset could not be confirmed. The assessment of the Table 1 criteria does not depend on the dataset version.")
 H("Studies and criteria", 2)
 P("Legend: Y = meets the criterion; N = does not; B = borderline.")
 S1 = [

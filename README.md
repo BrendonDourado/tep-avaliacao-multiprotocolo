@@ -36,7 +36,6 @@ Six classical classifiers (logistic regression, linear SVM, decision tree, Rando
 | `resultados/auditoria_pre_submissao/` | Outputs of B1–B4 and B3.1 and their log |
 | `figuras_manuscrito/` | Script and input values for Figures 1–4 |
 | `material_suplementar/` | Supplementary Material S1 (Portuguese source, `S1_trabalhos_tabela1.md`), S2 data tables (`S2_data/`) and the scripts that build `Supplementary_Material.docx` (S1 in English and S2) |
-| `artigo/` | PDF and figures of an earlier Portuguese version of the study |
 
 Not included: the dataset, the data cache (`resultados/cache/`), the stored predictions (`resultados/predicoes/`) and the trained models (`resultados/modelos/`; the Random Forest file alone is 5.1 GiB). They are excluded by `.gitignore`.
 
@@ -150,4 +149,13 @@ Details: Supplementary Material S2 and `docs/revisao_pre_submissao/B3_1_ANALISE_
 
 ## Licence
 
-No licence has been chosen yet; until one is added, default copyright applies.
+The source code written by the authors (`*.py` files in this repository) is released under the MIT License (`LICENSE`). The MIT License does not cover, and does not relicense:
+- the TEP data of Rieth et al. (2017), which are not redistributed here and remain under the terms set by their depositors on Harvard Dataverse (https://doi.org/10.7910/DVN/6C3JR1);
+- the code and results of protocol P3, which belong to their repository;
+- the text of the manuscript.
+
+Results, tables and documentation are provided to support the article.
+
+## How to cite
+
+See `CITATION.cff`. The archived release (v1.0.0) will have a Zenodo DOI, which will be added here once issued.

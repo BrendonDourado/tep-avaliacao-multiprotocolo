@@ -1,0 +1,17 @@
+{
+  "title": "Multi-protocol evaluation of classical machine learning for fault diagnosis in the Tennessee Eastman process: code, split manifest, results and audits",
+  "upload_type": "software",
+  "description": "Code of the unified protocol and ablations, split manifest and SHA-256 fingerprints, consolidated results, pre-submission audit scripts (B1–B4, B3.1) and their outputs, and Supplementary Material S2 data, accompanying the article 'Predictive performance and computational cost of classical machine learning for fault diagnosis in the Tennessee Eastman process: a multi-protocol evaluation' (submitted to Computers & Chemical Engineering). The TEP data of Rieth et al. (2017) are not redistributed.",
+  "creators": [
+    {"name": "Rocha, Anderson Ricardo de Freitas", "affiliation": "Pontifícia Universidade Católica de Goiás"},
+    {"name": "Bernardo, André Felipe Stival", "affiliation": "Pontifícia Universidade Católica de Goiás"},
+    {"name": "Santos, Brendon Evangelista Dourado dos", "affiliation": "Pontifícia Universidade Católica de Goiás"},
+    {"name": "Coelho, Clarimar José", "affiliation": "Pontifícia Universidade Católica de Goiás"}
+  ],
+  "license": "MIT",
+  "keywords": ["Tennessee Eastman process", "fault diagnosis", "machine learning", "reproducibility", "evaluation protocol"],
+  "related_identifiers": [
+    {"identifier": "10.7910/DVN/6C3JR1", "relation": "references", "resource_type": "dataset", "scheme": "doi"},
+    {"identifier": "https://github.com/ricardoarfr/MEI0028-modelagem-e-simulacao", "relation": "references", "scheme": "url"}
+  ]
+}

@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the article (and this software release)."
+title: "Multi-protocol evaluation of classical machine learning for fault diagnosis in the Tennessee Eastman process: code, split manifest, results and audits"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/BrendonDourado/tep-avaliacao-multiprotocolo"
+authors:
+  - family-names: "Rocha"
+    given-names: "Anderson Ricardo de Freitas"
+    affiliation: "Pontifícia Universidade Católica de Goiás"
+  - family-names: "Bernardo"
+    given-names: "André Felipe Stival"
+    affiliation: "Pontifícia Universidade Católica de Goiás"
+  - family-names: "Santos"
+    given-names: "Brendon Evangelista Dourado dos"
+    affiliation: "Pontifícia Universidade Católica de Goiás"
+  - family-names: "Coelho"
+    given-names: "Clarimar José"
+    affiliation: "Pontifícia Universidade Católica de Goiás"
+keywords:
+  - Tennessee Eastman process
+  - fault diagnosis
+  - machine learning
+  - reproducibility
+references:
+  - type: dataset
+    title: "Additional Tennessee Eastman Process Simulation Data for Anomaly Detection Evaluation"
+    authors:
+      - family-names: "Rieth"
+        given-names: "Cory A."
+      - family-names: "Amsel"
+        given-names: "Ben D."
+      - family-names: "Tran"
+        given-names: "Randy"
+      - family-names: "Cook"
+        given-names: "Maia B."
+    year: 2017
+    publisher:
+      name: "Harvard Dataverse"
+    doi: "10.7910/DVN/6C3JR1"

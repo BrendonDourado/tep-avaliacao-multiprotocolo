@@ -45,3 +45,5 @@ Fonte da verificação: `05-TABELA-COMPARABILIDADE.md` e `06-BUSCA-DIRIGIDA-RIET
 **Totais (Tabela 1 do artigo):** divisão por execução 4/13; rótulo pré-falha declarado 3/13 (4/13 se o caso limítrofe de Khan et al. for aceito); MCC 0/13; custo de inferência e memória para todas as famílias no mesmo equipamento 0/13 (três trabalhos reportam custo parcial: Lyu, Koçak e Khan); RF, SVM ou regressão logística sob divisão por execução em classificação multiclasse 0/13.
 
 **Critério do rótulo pré-falha:** conta apenas quando o texto declara o rótulo atribuído ou a exclusão das amostras anteriores à falha no teste. Descrever que "as primeiras 160 amostras são normais" não conta.
+
+**Nota sobre Khan et al. (2026).** O trabalho foi recuperado na etapa 1 da auditoria do P3, mas o texto publicado não cita Rieth et al. (2017), não contém os marcadores da base e descreve 22 condições de operação (normal e 21 modos de falha), enquanto a base de Rieth tem 20 falhas. Divide os dados por execução e chama os arquivos de FaultFree e Faulty, como nessa base, mas o uso dela não pôde ser confirmado. A avaliação dos critérios da Tabela 1 não depende da versão da base.

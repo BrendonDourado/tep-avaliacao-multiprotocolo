@@ -16,12 +16,27 @@ import os, argparse
 ap = argparse.ArgumentParser()
 ap.add_argument("--resultados", default="resultados")
 ap.add_argument("--saida", default=os.path.join("figuras_manuscrito", "saida"))
+ap.add_argument("--formatos", default="png", help="lista separada por vírgulas: png,pdf,eps,tiff (pdf/eps vetoriais; tiff 600 dpi com compressão LZW)")
 ap.add_argument("--individuais", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "valores_protocolos_individuais.csv"))
 a = ap.parse_args()
 OUT = a.saida.rstrip("/\\") + os.sep; RES = a.resultados.rstrip("/\\") + os.sep
 os.makedirs(OUT, exist_ok=True)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.top": False,
                      "axes.spines.right": False, "savefig.dpi": 600})
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})   # fontes TrueType embutidas (texto editável)
+FORMATOS = [f.strip().lower() for f in a.formatos.split(",") if f.strip()]
+
+
+def salvar(fig, nome):
+    """Grava a figura em cada formato pedido; PDF e EPS são vetoriais (a Fig. 3 tem a matriz como imagem)."""
+    for fmt in FORMATOS:
+        arq = OUT + f"{nome}.{fmt}"
+        fig.savefig(arq, bbox_inches="tight", facecolor="white")
+        if fmt in ("tif", "tiff"):               # TIFF em RGB (sem canal alfa), 600 dpi, LZW
+            from PIL import Image
+            im = Image.open(arq).convert("RGB")
+            im.save(arq, compression="tiff_lzw", dpi=(600, 600))
+
 BLUE, GREY, ORANGE, DARK = "#1f5fa8", "#9a9a9a", "#d9822b", "#333333"
 
 # ---------- Fig 1: run timeline and the three labelling conventions ----------
@@ -58,7 +73,7 @@ for x, lab in [(x0, "0"), (x1, "160\n(8 h, fault onset)"), (x2, "960\n(48 h)")]:
     ax.plot([x, x], [-0.05, 4.05], color=GREY, lw=0.6, ls=":")
     ax.text(x, -0.15, lab, ha="center", va="top", fontsize=7.5, color=DARK)
 ax.text((x0 + x2) / 2, 4.15, "Test run of fault k (960 samples, one every 3 min)", ha="center", fontsize=8.5)
-fig.savefig(OUT + "Fig1_labelling_conventions.png", bbox_inches="tight"); plt.close(fig)
+salvar(fig, "Fig1_labelling_conventions"); plt.close(fig)
 
 # ---------- Fig 2: macro F1 by model and protocol ----------
 models = ["XGBoost", "Gradient boosting", "Random Forest", "Decision tree", "Logistic regression", "SVM"]
@@ -82,7 +97,7 @@ ax.set_yticks(ys); ax.set_yticklabels(models)
 ax.set_xlim(0.40, 0.90); ax.set_xlabel("Macro F1 on the test set")
 ax.grid(axis="x", color="#e6e6e6", lw=0.6); ax.set_axisbelow(True)
 ax.legend(ncol=4, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=8)
-fig.savefig(OUT + "Fig2_macroF1_by_protocol.png", bbox_inches="tight"); plt.close(fig)
+salvar(fig, "Fig2_macroF1_by_protocol"); plt.close(fig)
 
 # ---------- Fig 3: confusion matrix, XGBoost, PU ----------
 cm = pd.read_csv(RES + "matriz_confusao_XGB.csv", sep=";", header=None).values.astype(float)
@@ -104,7 +119,7 @@ for i in blk:
     for j in blk:
         ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor=ORANGE, lw=1.4))
 cb = fig.colorbar(im, ax=ax, fraction=0.045, pad=0.02); cb.set_label("Row-normalized proportion")
-fig.savefig(OUT + "Fig3_confusion_XGBoost_PU.png", bbox_inches="tight"); plt.close(fig)
+salvar(fig, "Fig3_confusion_XGBoost_PU"); plt.close(fig)
 
 # ---------- Fig 4: Pareto, macro F1 vs amortized inference time ----------
 abbr = ["XGB", "GB", "RF", "DT", "LR", "SVM"]
@@ -130,5 +145,5 @@ for ax, p in zip(axs, ["P1", "P2", "P3", "PU"]):
 axs[0].set_ylabel("Macro F1")
 fig.supxlabel("Amortized inference time per sample (µs, log scale)", fontsize=8.5, y=0.02)
 fig.tight_layout()
-fig.savefig(OUT + "Fig4_pareto_F1_inference.png", bbox_inches="tight"); plt.close(fig)
+salvar(fig, "Fig4_pareto_F1_inference"); plt.close(fig)
 print("ok")
